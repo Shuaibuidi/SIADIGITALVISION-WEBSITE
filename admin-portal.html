@@ -672,9 +672,9 @@ window.addEventListener("message",async event=>{
   if(data.type!=="SIA_BUSINESS_SSO_TOKEN"||typeof data.customToken!=="string"||data.customToken.length<100)return;
   try{
     ssoAuthorized=true;
-    await authPersistenceReady;
-    await auth.signInWithCustomToken(data.customToken);
-    if(window.parent!==window)window.parent.postMessage({type:"SIA_BUSINESS_SSO_ACCEPTED"},window.location.origin);
+    await withTimeout(authPersistenceReady,15000,"The secure sign-in setup timed out. Please try again.");
+    await withTimeout(auth.signInWithCustomToken(data.customToken),20000,"The secure business sign-in timed out. Please try again.");
+    window.parent.postMessage({type:"SIA_BUSINESS_SSO_ACCEPTED"},window.location.origin);
   }catch(error){
     const message="Single sign-in could not be completed: "+(error.message||"Please try again.");
     if(isEmbeddedBusinessManager())window.parent.postMessage({type:"SIA_BUSINESS_SSO_ERROR",message},window.location.origin);
@@ -690,7 +690,9 @@ let user=null,member=null,role=null,current="dashboard",cache={},unsubs=[];
 const $=id=>document.getElementById(id),path=c=>`businesses/${BUSINESS_ID}/${c}`,isAdmin=()=>role==="admin",money=n=>"MK "+Number(n||0).toLocaleString("en-MW",{maximumFractionDigits:2}),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),stamp=()=>firebase.firestore.FieldValue.serverTimestamp(),val=id=>$(id)?.value?.trim()||"",num=id=>Number($(id)?.value||0),records=c=>cache[c]||[];
 function invoiceRecorder(){return isAdmin()?"Business Owner":"Shop Manager"}
 function invoiceRecordedLabel(x){if(x?.recordedByUid===BUSINESS_ID||x?.recordedBy==="Managing Director")return "Business Owner";if(x?.recordedByUid)return "Shop Manager";return x?.recordedBy||invoiceRecorder()}
-function say(t){$("status").textContent=t||""}function safeId(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")||("item-"+Date.now())}
+function say(t){$("status").textContent=t||""}
+function withTimeout(promise,ms,message){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms)})]).finally(()=>clearTimeout(timer))}
+function safeId(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")||("item-"+Date.now())}
 function dateText(v){try{return v?.toDate?v.toDate().toLocaleString():v?new Date(v).toLocaleString():""}catch(e){return ""}}
 function navItems(){
  let a=[["dashboard","Dashboard"],["stock","Stock"],["spares","Spare Parts"],["sales","Sales"],["jobs","Repairs"],["services","Printing Services"],["customers","Customers"],["invoices","Invoices"]];
@@ -2244,7 +2246,7 @@ clearListeners();
 cache={};
 try{
 let memberRef=db.doc(`${path("members")}/${user.uid}`);
-let memberSnap=await memberRef.get();
+let memberSnap=await withTimeout(memberRef.get(),20000,"The business account check is taking too long. Please check your internet connection and try again.");
 if(!memberSnap.exists){
 const message="Your account is not registered as a business member. Contact the Business Owner.";
 await auth.signOut();
@@ -2348,7 +2350,7 @@ let websiteUser=null,websiteSsoStarted=false;
 function showAdminConnection(message,canRetry=true){
  const host=document.getElementById("screen");if(!host)return;
  const safe=String(message).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- host.innerHTML='<section class="card"><h3>Administrator connection</h3><p class="muted">'+safe+'</p>'+(canRetry?'<button type="button" onclick="retryAdminConnection()">Try again</button>':'')+'</section>';
+ host.innerHTML='<section class="card admin-connection"><h3>Administrator connection</h3><p class="muted">'+safe+'</p>'+(canRetry?'<button type="button" onclick="retryAdminConnection()">Try again</button>':'')+'</section>';
 }
 async function beginAdminConnection(){
  if(!websiteUser||websiteSsoStarted)return;
@@ -2373,6 +2375,7 @@ window.retryAdminConnection=function(){websiteSsoStarted=false;beginAdminConnect
 window.addEventListener("message",event=>{
  if(event.source!==window||event.origin!==location.origin)return;
  const data=event.data||{};
+ if(data.type==="SIA_BUSINESS_SSO_ACCEPTED"){const status=document.querySelector("#screen .admin-connection .muted");if(status)status.textContent="Secure sign-in complete. Opening your business dashboard…";return}
  if(data.type==="SIA_BUSINESS_SSO_ERROR"){websiteSsoStarted=false;showAdminConnection(data.message||"Your business records could not be opened. Please try again.",true)}
 });
 window.addEventListener("SIA_ADMIN_SIGNOUT",async()=>{try{await websiteAuth.signOut()}finally{location.replace("account.html")}});
