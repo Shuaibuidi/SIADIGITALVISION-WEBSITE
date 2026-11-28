@@ -305,11 +305,70 @@ body:has(#dashboard:not(.hidden)) #headerSignOutBtn{display:inline-flex}
  .customer-site-footer{margin-top:28px}
 }
 </style>
+<style id="customer-login-approved">
+/* Signed-out customer login: use the supplied SIA branding and the shop's orange palette.
+   These rules apply only while the login/register panel is visible; the account dashboard remains unchanged. */
+body:has(#authArea:not(.hidden)){background:#fff!important;color:#202b3c!important}
+body:has(#authArea:not(.hidden)) .top,
+body:has(#authArea:not(.hidden)) .customer-header-contact,
+body:has(#authArea:not(.hidden)) .customer-main-nav,
+body:has(#authArea:not(.hidden)) .customer-account-hero,
+body:has(#authArea:not(.hidden)) .customer-site-footer{display:none!important}
+body:has(#authArea:not(.hidden)) .customer-site-header{background:#fff!important;box-shadow:0 2px 8px #17212d12!important;border-top:6px solid #102a43!important}
+body:has(#authArea:not(.hidden)) .customer-header-top{min-height:88px!important;max-width:none!important;padding:8px 24px!important;justify-content:flex-start!important}
+body:has(#authArea:not(.hidden)) .customer-brand{gap:14px!important}
+body:has(#authArea:not(.hidden)) .customer-brand img{width:70px!important;height:66px!important;object-fit:contain!important}
+body:has(#authArea:not(.hidden)) .customer-brand b{font-size:clamp(19px,3.2vw,27px)!important;font-weight:850!important;color:#102a43!important;letter-spacing:.1px!important}
+body:has(#authArea:not(.hidden)) .customer-brand small{display:none!important}
+body:has(#authArea:not(.hidden)) .shell{display:block!important;width:min(760px,calc(100% - 32px))!important;max-width:760px!important;min-height:0!important;margin:32px auto 30px!important;padding:0!important;border:1px solid #e4e7ec!important;border-radius:16px!important;overflow:visible!important;background:#fff!important;box-shadow:0 3px 14px #17212d0b!important}
+body:has(#authArea:not(.hidden)) .shell>.main{width:100%!important;padding:0!important}
+body:has(#authArea:not(.hidden)) #authArea{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important;background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
+body:has(#authArea:not(.hidden)) #loginPanel>.form-title,
+body:has(#authArea:not(.hidden)) #registerPanel>.form-title{margin:0!important;padding:21px 25px 17px!important;border-bottom:1px solid #e4e7ec!important;color:#202b3c!important;font-size:clamp(22px,4vw,29px)!important;font-weight:800!important;line-height:1.25!important;text-align:left!important;letter-spacing:0!important}
+body:has(#authArea:not(.hidden)) #notice,
+body:has(#authArea:not(.hidden)) #registerNotice{margin:16px 25px 0!important}
+body:has(#authArea:not(.hidden)) #authArea .normal-login-form{display:grid!important;grid-template-columns:1fr!important;gap:17px!important;margin:0!important;padding:22px 25px 0!important}
+body:has(#authArea:not(.hidden)) #authArea .icon-input{height:62px!important;min-height:62px!important;display:flex!important;align-items:center!important;gap:14px!important;padding:0 16px!important;border:1px solid #d5dce5!important;border-radius:11px!important;background:#fff!important;box-shadow:none!important}
+body:has(#authArea:not(.hidden)) #authArea .icon-input>span{width:30px!important;flex:0 0 30px!important;text-align:center!important;font-size:22px!important;color:#102a43!important}
+body:has(#authArea:not(.hidden)) #authArea .icon-input input{width:100%!important;min-width:0!important;height:100%!important;padding:0!important;border:0!important;outline:0!important;background:transparent!important;color:#202b3c!important;font:16px Arial,Helvetica,sans-serif!important;box-shadow:none!important}
+body:has(#authArea:not(.hidden)) #authArea .icon-input input::placeholder{color:#7a8592!important;opacity:1!important}
+body:has(#authArea:not(.hidden)) #authArea .login-options-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;margin:0!important}
+body:has(#authArea:not(.hidden)) #authArea .trust-device{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;color:#202b3c!important;font-size:14px!important;font-weight:650!important}
+body:has(#authArea:not(.hidden)) #authArea .trust-device input{width:20px!important;height:20px!important;margin:0!important;accent-color:#f36b21!important}
+body:has(#authArea:not(.hidden)) #authArea .forgot-link{display:inline-block!important;margin:0!important;padding:8px 0!important;border:0!important;background:transparent!important;color:#f36b21!important;font-size:14px!important;font-weight:750!important;text-decoration:none!important;cursor:pointer!important}
+body:has(#authArea:not(.hidden)) #authArea .login-gradient{height:62px!important;min-height:62px!important;width:100%!important;margin:0!important;padding:0 18px!important;border:0!important;border-radius:10px!important;background:#f36b21!important;color:#fff!important;font-size:19px!important;font-weight:850!important;box-shadow:none!important;cursor:pointer!important}
+body:has(#authArea:not(.hidden)) #authArea .login-gradient:hover{background:#e85e12!important}
+body:has(#authArea:not(.hidden)) #authArea .login-gradient:disabled{opacity:.65!important;cursor:wait!important}
+body:has(#authArea:not(.hidden)) #authArea .register-prompt{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important;margin:22px 25px 24px!important;padding:16px 12px!important;border:1px solid #ccebd9!important;border-radius:11px!important;background:#eaf8f1!important;color:#176a49!important;font-size:15px!important;font-weight:700!important;text-align:center!important}
+body:has(#authArea:not(.hidden)) #authArea .register-prompt button{padding:0!important;border:0!important;background:transparent!important;color:#f36b21!important;font:inherit!important;font-weight:900!important;text-decoration:underline!important;text-underline-offset:3px!important;cursor:pointer!important}
+body:has(#authArea:not(.hidden)) #authArea .auth-divider{display:none!important}
+body:has(#authArea:not(.hidden)) #registerPanel .normal-login-form{padding-bottom:0!important}
+@media(max-width:560px){
+ body:has(#authArea:not(.hidden)) .customer-header-top{min-height:78px!important;padding:7px 13px!important}
+ body:has(#authArea:not(.hidden)) .customer-brand{gap:10px!important}
+ body:has(#authArea:not(.hidden)) .customer-brand img{width:56px!important;height:56px!important}
+ body:has(#authArea:not(.hidden)) .customer-brand b{font-size:clamp(17px,4.4vw,22px)!important}
+ body:has(#authArea:not(.hidden)) .shell{width:calc(100% - 22px)!important;margin:22px auto 24px!important;border-radius:14px!important}
+ body:has(#authArea:not(.hidden)) #loginPanel>.form-title,
+ body:has(#authArea:not(.hidden)) #registerPanel>.form-title{padding:18px 17px 14px!important;font-size:22px!important}
+ body:has(#authArea:not(.hidden)) #notice,
+ body:has(#authArea:not(.hidden)) #registerNotice{margin:14px 17px 0!important}
+ body:has(#authArea:not(.hidden)) #authArea .normal-login-form{padding:18px 17px 0!important;gap:14px!important}
+ body:has(#authArea:not(.hidden)) #authArea .icon-input{height:56px!important;min-height:56px!important;padding:0 13px!important}
+ body:has(#authArea:not(.hidden)) #authArea .icon-input input{font-size:15px!important}
+ body:has(#authArea:not(.hidden)) #authArea .login-options-row{gap:8px!important}
+ body:has(#authArea:not(.hidden)) #authArea .trust-device,
+ body:has(#authArea:not(.hidden)) #authArea .forgot-link{font-size:13px!important}
+ body:has(#authArea:not(.hidden)) #authArea .login-gradient{height:56px!important;min-height:56px!important;font-size:18px!important}
+ body:has(#authArea:not(.hidden)) #authArea .register-prompt{margin:18px 17px 19px!important;padding:14px 9px!important;font-size:14px!important;gap:8px!important}
+}
+</style>
+
 </head><body>
 <div class="top"><a href="index.html">Visit website ↗</a></div>
 <header class="customer-site-header">
  <div class="customer-header-top">
-  <a class="customer-brand" href="index.html"><img src="/sia-logo.svg" alt="SIA Digital Vision logo"><span><b>SIA Digital Vision</b><small>Your Vision... Our Priority</small></span></a>
+  <a class="customer-brand" href="index.html"><img src="/sia-logo.svg" alt="S I A Tech Print Media original logo"><span><b>S I A Tech Print Media</b></span></a>
   <div class="customer-header-contact"><span>✉ &nbsp; support@siadigitalvision.web.app</span><i></i><span>♟ &nbsp; <b>My Account</b>⌄</span></div>
  </div>
  <nav class="customer-main-nav"><a href="index.html">⌂ &nbsp; Home</a><a class="active" href="account.html">♟ &nbsp; My Account</a><a href="account.html#ordersList">▤ &nbsp; Orders</a><a href="index.html#services">♧ &nbsp; Services</a><a href="index.html#about">▦ &nbsp; About</a><a href="index.html#contact">✉ &nbsp; Contact</a><span class="nav-fill"></span><button id="headerSignOutBtn" type="button">⇥ &nbsp; Sign Out</button></nav>
@@ -318,12 +377,13 @@ body:has(#dashboard:not(.hidden)) #headerSignOutBtn{display:inline-flex}
 <main class="shell">
 <section class="main">
 <div id="authArea" class="social-auth-area">
-<div id="loginPanel"><h1 class="form-title">Sign in</h1><div id="notice" class="message" role="status" aria-live="polite"></div>
+<div id="loginPanel"><h1 class="form-title">Login to Your Account</h1><div id="notice" class="message" role="status" aria-live="polite"></div>
 <form id="loginForm" class="normal-login-form">
-<label class="icon-input"><span>✉</span><input id="loginEmail" type="email" autocomplete="username" required placeholder="Email address" aria-label="Email address"></label>
-<label class="icon-input"><span>🔒</span><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Password (minimum 6 characters)" aria-label="Password (minimum 6 characters)"></label>
-<button class="submit login-gradient" type="submit">➜ &nbsp; Login</button><button class="linkbtn forgot-link" id="forgotBtn" type="button">Forgot Password?</button></form>
-<div class="auth-divider"></div><p class="register-prompt">No account? <button type="button" id="showRegisterBtn">Register here</button></p></div>
+<label class="icon-input"><span>✉</span><input id="loginEmail" type="email" autocomplete="email" required placeholder="Email Address" aria-label="Email Address"></label>
+<label class="icon-input"><span>🔒</span><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Password" aria-label="Password"></label>
+<div class="login-options-row"><label class="trust-device"><input id="trustDevice" type="checkbox"><span>Trust this device?</span></label><button class="linkbtn forgot-link" id="forgotBtn" type="button">Forgot Password?</button></div>
+<button class="submit login-gradient" type="submit">Login</button></form>
+<div class="register-prompt"><span>Don't have an account?</span><button type="button" id="showRegisterBtn">Register Here</button></div></div>
 <div id="registerPanel" class="hidden"><h1 class="form-title">Create account</h1><div id="registerNotice" class="message" role="status" aria-live="polite"></div>
 <form id="registerForm" class="normal-login-form">
 <label class="icon-input"><span>👤</span><input id="registerName" type="text" autocomplete="name" required minlength="2" placeholder="Full name"></label>
