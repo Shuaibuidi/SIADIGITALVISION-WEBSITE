@@ -588,6 +588,19 @@ body{
  #nav button{flex:0 0 calc((100vw - 46px)/4)!important;width:calc((100vw - 46px)/4)!important;min-width:calc((100vw - 46px)/4)!important;max-width:calc((100vw - 46px)/4)!important;min-height:66px;padding:6px 3px;font-size:10px;white-space:normal;overflow-wrap:anywhere}
  #nav button .nav-icon{font-size:22px}
 }
+
+/* Definitive layout: navigation stays fixed at the bottom, never in the header flow. */
+html body #app .wrap{display:block!important;min-height:100dvh!important;padding-bottom:100px!important}
+html body #app #nav{
+ position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;
+ order:initial!important;inset-inline:0!important;z-index:9999!important;
+ display:flex!important;flex-wrap:nowrap!important;width:100%!important;max-width:none!important;
+ min-height:68px!important;margin:0!important;
+ padding:7px 8px max(9px,env(safe-area-inset-bottom))!important;
+ background:#080b0e!important;overflow-x:auto!important;overflow-y:hidden!important;
+ border-radius:17px 17px 0 0!important
+}
+html body #app #status{display:none!important}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
