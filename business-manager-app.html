@@ -587,7 +587,8 @@ body{
 <script src="social-login.js"></script>
 <link rel="stylesheet" href="/brand-system.css?v=20261128">
 <link rel="stylesheet" href="/brand-system.css?v=20261128">
-<script>try{if(window.parent!==window)document.documentElement.classList.add("sia-embedded")}catch(e){}</script>
+<script>try{if(window.parent!==window||new URLSearchParams(location.search).has("embedded"))document.documentElement.classList.add("sia-embedded")}catch(e){}</script>
+<style id="sia-embedded-lock">html.sia-embedded #login{display:none!important;visibility:hidden!important;pointer-events:none!important}html.sia-embedded #app{display:block!important}html.sia-embedded #app.hidden{display:none!important}</style>
 </head>
 <body><div class="wrap">
 <header id="appHeader" class="premium-header">
@@ -2090,7 +2091,7 @@ ${isAdmin()?`<h4>Change Business Owner Password</h4>
 <label>New Password</label><input id="adminNewPassword" type="password" autocomplete="new-password">
 <label>Confirm New Password</label><input id="adminConfirmPassword" type="password" autocomplete="new-password">
 <button onclick="changeAdminPassword()">Change Password</button>`:""}
-${window.parent===window?'<button class="secondary" onclick="logout()">Sign Out</button>':""}
+${document.documentElement.classList.contains("sia-embedded")?"":'<button class="secondary" onclick="logout()">Sign Out</button>'}
 </div>`;
 }
 
