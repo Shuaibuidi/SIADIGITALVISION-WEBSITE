@@ -2238,7 +2238,15 @@ if(isAdmin()) collections.push("suppliers","purchases","expenses","cashbook","pr
       maybeRunDailyAutoBackup();
     }
 }catch(e){
-say("Account setup error: "+e.message);
+const message="Business records could not be opened: "+(e?.message||"Please check the Smart Business Manager connection.");
+say(message);
+if(isEmbeddedBusinessManager()){
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("screen").innerHTML='<div class="card"><h3>Business Manager connection issue</h3><p class="muted">'+esc(message)+'</p><p class="muted">Your website sign-in is still active. Please contact support if this message remains.</p></div>';
+}else{
+  $("msg").textContent=message;
+}
 }
 }
 
@@ -2248,17 +2256,28 @@ await startData();
 say("Business records refreshed.");
 }
 
+const isEmbeddedBusinessManager=()=>document.documentElement.classList.contains("sia-embedded");
 auth.onAuthStateChanged(async u=>{
 user=u;
 if(!u){
 clearListeners();
 member=null;
 role=null;
-$("login").classList.remove("hidden");
-$("app").classList.add("hidden");
+if(isEmbeddedBusinessManager()){
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("screen").innerHTML='<div class="card"><h3>Connecting to Smart Business Manager</h3><p class="muted">Waiting for your secure website administrator sign-in…</p></div>';
+  say("Waiting for secure sign-in from S I A Digital Vision.");
+}else{
+  $("login").classList.remove("hidden");
+  $("app").classList.add("hidden");
+}
 if($("adminSalesSummary"))$("adminSalesSummary").classList.add("hidden");
 return;
 }
+$("login").classList.add("hidden");
+$("app").classList.remove("hidden");
+say("Loading your business records…");
 await startData();
 });
 
