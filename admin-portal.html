@@ -676,7 +676,9 @@ window.addEventListener("message",async event=>{
     await auth.signInWithCustomToken(data.customToken);
     if(window.parent!==window)window.parent.postMessage({type:"SIA_BUSINESS_SSO_ACCEPTED"},window.location.origin);
   }catch(error){
-    if($("msg"))$("msg").textContent="Single sign-in could not be completed: "+(error.message||"Please try again.");
+    const message="Single sign-in could not be completed: "+(error.message||"Please try again.");
+    if(isEmbeddedBusinessManager())window.parent.postMessage({type:"SIA_BUSINESS_SSO_ERROR",message},window.location.origin);
+    else if($("msg"))$("msg").textContent=message;
   }
 });
 
@@ -2244,14 +2246,18 @@ try{
 let memberRef=db.doc(`${path("members")}/${user.uid}`);
 let memberSnap=await memberRef.get();
 if(!memberSnap.exists){
+const message="Your account is not registered as a business member. Contact the Business Owner.";
 await auth.signOut();
-$("msg").textContent="Your account is not registered as a business member. Contact the Business Owner.";
+if(isEmbeddedBusinessManager())window.parent.postMessage({type:"SIA_BUSINESS_SSO_ERROR",message},window.location.origin);
+else $("msg").textContent=message;
 return;
 }
 member=memberSnap.data();
 if(member.active===false){
+const message="Your account is inactive. Contact the Business Owner.";
 await auth.signOut();
-$("msg").textContent="Your account is inactive. Contact the Business Owner.";
+if(isEmbeddedBusinessManager())window.parent.postMessage({type:"SIA_BUSINESS_SSO_ERROR",message},window.location.origin);
+else $("msg").textContent=message;
 return;
 }
 role=member.role||"worker";
@@ -2322,6 +2328,8 @@ return;
 }
 if(isEmbeddedBusinessManager()&&!ssoAuthorized){
  clearListeners();member=null;role=null;
+ $("login").classList.add("hidden");
+ $("app").classList.remove("hidden");
  return;
 }
 $("login").classList.add("hidden");
