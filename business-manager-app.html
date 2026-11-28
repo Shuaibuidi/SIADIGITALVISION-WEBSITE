@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#211e17">
 <title>Smart Business Manager · SIA Digital Vision</title>
 <style>
+html.sia-embedded #login{display:none!important}
+
 :root{font-family:Arial,sans-serif;color:#edf6ff;background:#071a2c}
 *{box-sizing:border-box}body{margin:0;padding:12px}button,input,select,textarea{font:inherit}
 .wrap{max-width:1100px;margin:auto}.card{background:#102b43;border:1px solid #294c66;border-radius:14px;padding:15px;margin:12px 0}
@@ -585,6 +587,7 @@ body{
 <script src="social-login.js"></script>
 <link rel="stylesheet" href="/brand-system.css?v=20261128">
 <link rel="stylesheet" href="/brand-system.css?v=20261128">
+<script>try{if(window.parent!==window)document.documentElement.classList.add("sia-embedded")}catch(e){}</script>
 </head>
 <body><div class="wrap">
 <header id="appHeader" class="premium-header">
@@ -2087,7 +2090,7 @@ ${isAdmin()?`<h4>Change Business Owner Password</h4>
 <label>New Password</label><input id="adminNewPassword" type="password" autocomplete="new-password">
 <label>Confirm New Password</label><input id="adminConfirmPassword" type="password" autocomplete="new-password">
 <button onclick="changeAdminPassword()">Change Password</button>`:""}
-<button class="secondary" onclick="logout()">Sign Out</button>
+${window.parent===window?'<button class="secondary" onclick="logout()">Sign Out</button>':""}
 </div>`;
 }
 
