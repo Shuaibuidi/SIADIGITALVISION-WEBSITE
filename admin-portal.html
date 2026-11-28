@@ -147,6 +147,11 @@ async function getCollection(name){
  const snap=await wait(db.collection(path(name)).get(),18000,"Loading "+name+" timed out. Tap Refresh to try again.");
  cache[name]=snap.docs.map(d=>({id:d.id,...d.data()}));loaded.add(name);return cache[name];
 }
+async function getPrivateType(type){
+ const key="private:"+type;if(loaded.has(key))return cache[key]||[];
+ const snap=await wait(db.collection(path("private")).where("recordType","==",type).get(),15000,"Loading "+type+" records timed out.");
+ cache[key]=snap.docs.map(d=>({id:d.id,...d.data()}));loaded.add(key);return cache[key];
+}
 async function loadMany(names){const results=await Promise.all(names.map(async n=>{try{return [n,await getCollection(n),null]}catch(e){return [n,[],e]}}));return results}
 function inventoryValue(items){return items.reduce((sum,x)=>sum+Math.max(0,Number(x.quantity)||0)*Math.max(0,Number(x.buyingPrice)||0),0)}
 function inventorySelling(items){return items.reduce((sum,x)=>sum+Math.max(0,Number(x.quantity)||0)*Math.max(0,Number(x.sellingPrice)||0),0)}
@@ -162,17 +167,17 @@ async function openDashboard(){
  renderNav();current="dashboard";await renderPage();
 }
 async function go(id){current=id;renderNav();await renderPage()}
-async function refreshCurrent(){const names={sales:["transactions","spareSales"],repairs:["jobs"],banking:["private"],staff:["members"],reports:["stock","spareParts","transactions","spareSales","jobs","services","expenses","purchases"]};(names[current]||[current]).forEach(x=>loaded.delete(x));if(current==="dashboard")["stock","spareParts","transactions","spareSales","jobs","services","expenses","private"].forEach(x=>loaded.delete(x));await renderPage(true)}
+async function refreshCurrent(){const names={sales:["transactions","spareSales"],repairs:["jobs"],banking:["private:banking"],attendance:["private:attendance"],payroll:["private:payroll"],credentials:["private:credentials"],assets:["private:asset"],staff:["members","private:staff"],reports:["stock","spareParts","transactions","spareSales","jobs","services","expenses","purchases"]};(names[current]||[current]).forEach(x=>loaded.delete(x));if(current==="dashboard")["stock","spareParts","transactions","spareSales","jobs","services","expenses","private:banking"].forEach(x=>loaded.delete(x));await renderPage(true)}
 async function renderPage(refresh=false){
  const host=$("pageContent");host.innerHTML='<div class="loading"><span class="spinner"></span>Loading '+esc(sections.find(x=>x[0]===current)?.[1]||"records")+'…</div>';
  const refreshBtn='<button class="btn secondary" type="button" id="refreshBtn">↻ Refresh</button>';
  try{
   if(current==="dashboard"){await dashboardPage(host,refreshBtn);return}
-  const map={stock:["stock","Accessories Stock"],spareParts:["spareParts","Spare Parts"],sales:["transactions","Sales History"],repairs:["jobs","Repair Jobs"],services:["services","Printing Services"],customers:["customers","Customers"],invoices:["invoices","Invoices"],purchases:["purchases","Purchases"],suppliers:["suppliers","Suppliers"],expenses:["expenses","Operating Expenses"],cashbook:["cashbook","Cashbook"],banking:["private","Bank Records"],staff:["members","Staff Members"],attendance:["private","Staff Attendance"],payroll:["payroll","Salaries & Payroll"],credentials:["private","Business Credentials"],assets:["private","Business Assets"],reports:["reports","Business Reports"]};
+  const map={stock:["stock","Accessories Stock"],spareParts:["spareParts","Spare Parts"],sales:["transactions","Sales History"],repairs:["jobs","Repair Jobs"],services:["services","Printing Services"],customers:["customers","Customers"],invoices:["invoices","Invoices"],purchases:["purchases","Purchases"],suppliers:["suppliers","Suppliers"],expenses:["expenses","Operating Expenses"],cashbook:["cashbook","Cashbook"],banking:["private","Bank Records"],staff:["members","Staff Members"],attendance:["private","Staff Attendance"],payroll:["private","Salaries & Payroll"],credentials:["private","Business Credentials"],assets:["private","Business Assets"],reports:["reports","Business Reports"]};
   const [collection,title]=map[current]||["stock","Records"];
   if(current==="reports"){await reportsPage(host,refreshBtn);return}
   if(current==="banking"){await bankingPage(host,refreshBtn);return}
-  if(["attendance","credentials","assets"].includes(current)){const types={attendance:"attendance",credentials:"credentials",assets:"asset"};const all=await getCollection("private");const rows=all.filter(x=>x.recordType===types[current]);host.innerHTML=panel(map[current][1],'<input class="search" id="recordSearch" placeholder="Search records…"><div id="recordTable"></div>',refreshBtn);renderTable(rows,[["Name",x=>x.name||x.title||x.employeeName||x.assetName],["Details",x=>x.description||x.notes||x.details],["Date",x=>dateText(x.createdAt)]],$("recordTable"));$("recordSearch").addEventListener("input",e=>renderTable(rows.filter(x=>JSON.stringify(x).toLowerCase().includes(e.target.value.toLowerCase())),[["Name",x=>x.name||x.title||x.employeeName||x.assetName],["Details",x=>x.description||x.notes||x.details],["Date",x=>dateText(x.createdAt)]],$("recordTable")));$("refreshBtn").onclick=refreshCurrent;return}
+  if(["attendance","credentials","assets","payroll"].includes(current)){const types={attendance:"attendance",credentials:"credentials",assets:"asset",payroll:"payroll"};const rows=await getPrivateType(types[current]);host.innerHTML=panel(map[current][1],'<input class="search" id="recordSearch" placeholder="Search records…"><div id="recordTable"></div>',refreshBtn);renderTable(rows,[["Name",x=>x.name||x.title||x.employeeName||x.assetName],["Details",x=>x.description||x.notes||x.details],["Date",x=>dateText(x.createdAt)]],$("recordTable"));$("recordSearch").addEventListener("input",e=>renderTable(rows.filter(x=>JSON.stringify(x).toLowerCase().includes(e.target.value.toLowerCase())),[["Name",x=>x.name||x.title||x.employeeName||x.assetName],["Details",x=>x.description||x.notes||x.details],["Date",x=>dateText(x.createdAt)]],$("recordTable")));$("refreshBtn").onclick=refreshCurrent;return}
   const rows=await getCollection(collection);
   const visible=current==="sales"?[...rows,...(await getCollection("spareSales"))].sort((a,b)=>dateText(b.createdAt).localeCompare(dateText(a.createdAt))):current==="repairs"?rows:rows;
   host.innerHTML=panel(title,'<input class="search" id="recordSearch" placeholder="Search '+esc(title.toLowerCase())+'…"><div id="recordTable"></div>',refreshBtn);
@@ -203,14 +208,15 @@ function renderTable(rows,columns,host){
  host.innerHTML='<div class="table-wrap"><table><thead><tr>'+columns.map(c=>'<th>'+c[0]+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(0,500).map(x=>'<tr>'+columns.map(c=>'<td>'+esc(c[1](x)??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(rows.length>500?'<p class="muted">Showing the latest 500 records.</p>':"");
 }
 async function dashboardPage(host,refreshBtn){
- const core=["stock","spareParts","transactions","spareSales","jobs","services","expenses","private"];
+ const core=["stock","spareParts","transactions","spareSales","jobs","services","expenses"];
  const result=await loadMany(core);const failed=result.filter(x=>x[2]);const data=Object.fromEntries(result.map(x=>[x[0],x[1]]));
+ try{data.banking=await getPrivateType("banking")}catch(e){failed.push(["bank records",[],e]);data.banking=[]}
  const tx=[...data.transactions,...data.spareSales],jobs=data.jobs,services=data.services;
  const sales=tx.reduce((n,x)=>n+Number(x.total||0),0),salesProfit=tx.reduce((n,x)=>n+Number(x.profit||0),0);
  const serviceTotal=jobs.reduce((n,x)=>n+Number(x.fee||0),0)+services.reduce((n,x)=>n+Number(x.amount||0),0);
  const serviceProfit=jobs.reduce((n,x)=>n+Number(x.fee||0)-Number(x.partsCost||0),0)+services.reduce((n,x)=>n+Number(x.amount||0)-Number(x.cost||0),0);
  const expenses=data.expenses.filter(x=>!x.purchase).reduce((n,x)=>n+Number(x.amount||0),0);
- const bank=data.private.filter(x=>x.recordType==="banking").reduce((n,x)=>n+Number(x.amount||0),0);
+ const bank=data.banking.reduce((n,x)=>n+Number(x.amount||0),0);
  const today=new Date().toDateString(),todayRows=tx.filter(x=>{const d=x.createdAt?.toDate?x.createdAt.toDate():new Date(x.createdAt||0);return !Number.isNaN(d.getTime())&&d.toDateString()===today});
  const todayJobs=jobs.filter(x=>{const d=x.createdAt?.toDate?x.createdAt.toDate():new Date(x.createdAt||0);return !Number.isNaN(d.getTime())&&d.toDateString()===today});
  const todayServices=services.filter(x=>{const d=x.createdAt?.toDate?x.createdAt.toDate():new Date(x.createdAt||0);return !Number.isNaN(d.getTime())&&d.toDateString()===today});
@@ -241,7 +247,7 @@ async function reportsPage(host,refreshBtn){
  $("refreshBtn").onclick=refreshCurrent;
 }
 async function bankingPage(host,refreshBtn){
- const rows=(await getCollection("private")).filter(x=>x.recordType==="banking").sort((a,b)=>String(b.bankDate||"").localeCompare(String(a.bankDate||"")));
+ const rows=(await getPrivateType("banking")).sort((a,b)=>String(b.bankDate||"").localeCompare(String(a.bankDate||"")));
  const total=rows.reduce((n,x)=>n+Number(x.amount||0),0);
  host.innerHTML=panel("Bank Records",'<p class="muted">Recorded deposits only. This is not a live balance from your bank.</p><div class="metric-grid">'+metric("Total Recorded Deposits",total,"▦","green")+'</div>')+panel("Banking History",'<div id="bankTable"></div>',refreshBtn);
  renderTable(rows,[["Bank",x=>x.bankName],["Account",x=>x.accountName],["Date",x=>x.bankDate],["Amount",x=>money(x.amount)],["Reference",x=>x.reference]],$("bankTable"));$("refreshBtn").onclick=refreshCurrent;
