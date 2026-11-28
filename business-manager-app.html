@@ -2305,8 +2305,7 @@ role=null;
 if(isEmbeddedBusinessManager()){
   $("login").classList.add("hidden");
   $("app").classList.remove("hidden");
-  $("screen").innerHTML='<div class="card"><h3>Connecting to Smart Business Manager</h3><p class="muted">Waiting for your secure website administrator sign-in…</p></div>';
-  say("Waiting for secure sign-in from S I A Digital Vision.");
+  $("screen").innerHTML="";
 }else{
   $("login").classList.remove("hidden");
   $("app").classList.add("hidden");
