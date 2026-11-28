@@ -256,35 +256,28 @@ html,body{min-height:100%;background:var(--ref-bg)!important;color:var(--ref-ink
 #authArea #registerPanel .login-gradient{height:72px!important;font-size:21px!important}
 @media(max-width:560px){#authArea .icon-input{height:68px!important;gap:13px!important;padding:0 15px!important}#authArea .icon-input>span{width:40px!important;flex-basis:40px!important;font-size:25px!important}#authArea .icon-input input{font-size:16px!important}#authArea .normal-login-form .login-gradient{height:76px!important;font-size:26px!important}#authArea .forgot-link{font-size:17px!important}#authArea .register-prompt{font-size:16px!important}}
 
-/* Customer account layout: use the available width; keep the login form hidden after authentication. */
+/* Customer account layout correction: the dashboard is one vertical stack of full-width sections.
+   The side-by-side columns belong INSIDE each section, not on the dashboard wrapper. */
 #authArea.social-auth-area.hidden{display:none!important}
-#dashboard:not(.hidden){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:none;margin:0;padding:8px 0 28px;align-items:start}
-body:has(#dashboard:not(.hidden)) .shell{display:block!important;width:calc(100% - 32px)!important;max-width:1440px!important;min-height:0!important;margin:18px auto 30px!important;padding:0!important;background:#fff!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
-body:has(#dashboard:not(.hidden)) .main{width:100%!important;max-width:none!important;padding:0!important}
-#dashboard>.form-title,#dashboard>p.muted,#dashboard>#emailVerificationNotice,#dashboard>#sendVerificationBtn,#dashboard>#profileNotice,#dashboard>.coming,#dashboard>#signOutBtn{grid-column:1/-1}
-#dashboard>.dashboard,#dashboard>.order-panel,#dashboard>#profileForm{width:100%;min-width:0;margin:0!important}
-#dashboard>.dashboard{padding:16px!important}
-#dashboard .dash-row{gap:14px;flex-wrap:wrap}
-#dashboard .dash-row b{overflow-wrap:anywhere;text-align:right}
-#dashboard .field input,#dashboard .field textarea,#dashboard .field select{max-width:100%}
-#dashboard #profileForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-#dashboard #profileForm>h3,#dashboard #profileForm>p,#dashboard #profileForm>#profileSaveNotice,#dashboard #profileForm>button{grid-column:1/-1}
-#dashboard #profileForm .field{min-width:0}
-#dashboard #orderForm{grid-column:1/-1}
-#dashboard #orderForm .field{display:inline-block;vertical-align:top;width:calc(50% - 9px);margin-right:12px}
-#dashboard #orderForm .field:nth-of-type(even){margin-right:0}
-#dashboard #orderForm .field:has(#orderDetails){width:100%;margin-right:0}
-#dashboard #orderForm>button,#dashboard #orderForm>#orderNotice{width:100%}
-#dashboard .customer-order-overview{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dashboard:not(.hidden){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 28px!important}
+#dashboard>.account-top-grid,#dashboard>.profile-support-grid,#dashboard>.order-feature-card,#dashboard>.account-lower-grid{width:100%!important;min-width:0!important;grid-column:auto!important}
+#dashboard>.customer-profile-notice,#dashboard>.coming,#dashboard>#emailVerificationNotice,#dashboard>#sendVerificationBtn{width:100%!important}
+#dashboard .customer-card{min-width:0!important}
+#dashboard .account-detail-row{grid-template-columns:minmax(130px,.9fr) minmax(0,1.1fr)!important}
+#dashboard .account-detail-row b{min-width:0!important;overflow-wrap:anywhere!important;word-break:normal!important}
+#dashboard .profile-fields-layout,#dashboard .profile-two-fields,#dashboard .order-form-grid,#dashboard .customer-order-tools{min-width:0!important}
+#dashboard .profile-inputs,#dashboard .field{min-width:0!important}
+#dashboard input,#dashboard select,#dashboard textarea{max-width:100%!important;min-width:0!important}
+body:has(#dashboard:not(.hidden)) .shell{display:block!important;width:calc(100% - 40px)!important;max-width:1500px!important;min-height:0!important;margin:18px auto 28px!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
+body:has(#dashboard:not(.hidden)) .shell>.main{width:100%!important;max-width:none!important;padding:0!important}
+#headerSignOutBtn{display:none}
+body:has(#dashboard:not(.hidden)) #headerSignOutBtn{display:inline-flex}
 @media(max-width:760px){
  body:has(#dashboard:not(.hidden)) .shell{width:calc(100% - 20px)!important;margin:10px auto 22px!important}
- #dashboard:not(.hidden){grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
- #dashboard #profileForm{grid-template-columns:minmax(0,1fr)}
- #dashboard #orderForm .field{display:block;width:100%;margin-right:0}
- #dashboard .customer-order-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
- #dashboard .dash-row{align-items:flex-start}
+ #dashboard:not(.hidden){gap:12px!important}
+ #dashboard .account-detail-row{grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr)!important}
+ #dashboard .customer-order-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-
 /* Mobile customer account and signed-out header corrections */
 #headerSignOutBtn{display:none}
 body:has(#dashboard:not(.hidden)) #headerSignOutBtn{display:inline-flex}
