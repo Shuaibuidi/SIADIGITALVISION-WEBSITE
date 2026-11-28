@@ -219,8 +219,9 @@ function columnsFor(section){
  return defs[section]||[["Record",x=>x.name||x.id],["Date",x=>dateText(x.createdAt)]];
 }
 function renderTable(rows,columns,host){
- if(!rows.length){host.innerHTML='<div class="empty">No records found.</div>';return}
- host.innerHTML='<div class="table-wrap"><table><thead><tr>'+columns.map(c=>'<th>'+c[0]+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(0,500).map(x=>'<tr>'+columns.map(c=>'<td>'+esc(c[1](x)??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(rows.length>500?'<p class="muted">Showing the latest 500 records.</p>':"");
+ if(!rows.length){host.innerHTML='<div class="empty">No records found.</div>'}
+ else host.innerHTML='<div class="table-wrap"><table><thead><tr>'+columns.map(c=>'<th>'+c[0]+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(0,500).map(x=>'<tr>'+columns.map(c=>'<td>'+esc(c[1](x)??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(rows.length>500?'<p class="muted">Showing the latest 500 records.</p>':"");
+ const search=$("recordSearch");if(search)search.oninput=e=>{const q=e.target.value.toLowerCase();const filtered=rows.filter(x=>JSON.stringify(x).toLowerCase().includes(q));if(!filtered.length)host.innerHTML='<div class="empty">No matching records.</div>';else host.innerHTML='<div class="table-wrap"><table><thead><tr>'+columns.map(c=>'<th>'+c[0]+'</th>').join("")+'</tr></thead><tbody>'+filtered.slice(0,500).map(x=>'<tr>'+columns.map(c=>'<td>'+esc(c[1](x)??"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'};
 }
 async function dashboardPage(host,refreshBtn){
  const core=["stock","spareParts","transactions","spareSales","jobs","services","expenses"];
