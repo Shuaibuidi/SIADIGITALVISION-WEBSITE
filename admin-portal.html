@@ -180,6 +180,13 @@ async function renderPage(refresh=false){
   if(current==="customers"){await customersPage(host,refreshBtn);return}
   if(current==="purchases"){await purchasesPage(host,refreshBtn);return}
   if(current==="expenses"){await expensesPage(host,refreshBtn);return}
+  if(current==="suppliers"){await suppliersPage(host,refreshBtn);return}
+  if(current==="invoices"){await invoicesPage(host,refreshBtn);return}
+  if(current==="cashbook"){await cashbookPage(host,refreshBtn);return}
+  if(current==="staff"){await staffPage(host,refreshBtn);return}
+  if(current==="attendance"){await privateEntryPage(host,"attendance",refreshBtn);return}
+  if(current==="payroll"){await privateEntryPage(host,"payroll",refreshBtn);return}
+  if(current==="assets"){await privateEntryPage(host,"asset",refreshBtn);return}
   const map={stock:["stock","Accessories Stock"],spareParts:["spareParts","Spare Parts"],sales:["transactions","Sales History"],repairs:["jobs","Repair Jobs"],services:["services","Printing Services"],customers:["customers","Customers"],invoices:["invoices","Invoices"],purchases:["purchases","Purchases"],suppliers:["suppliers","Suppliers"],expenses:["expenses","Operating Expenses"],cashbook:["cashbook","Cashbook"],banking:["private","Bank Records"],staff:["members","Staff Members"],attendance:["private","Staff Attendance"],payroll:["private","Salaries & Payroll"],credentials:["private","Business Credentials"],assets:["private","Business Assets"],reports:["reports","Business Reports"]};
   const [collection,title]=map[current]||["stock","Records"];
   if(current==="reports"){await reportsPage(host,refreshBtn);return}
@@ -258,6 +265,41 @@ async function bankingPage(host,refreshBtn){
  const total=rows.reduce((n,x)=>n+Number(x.amount||0),0);
  host.innerHTML=panel("Bank Records",'<p class="muted">Recorded deposits only. This is not a live balance from your bank.</p><div class="metric-grid">'+metric("Total Recorded Deposits",total,"▦","green")+'</div>')+panel("Banking History",'<div id="bankTable"></div>',refreshBtn);
  renderTable(rows,[["Bank",x=>x.bankName],["Account",x=>x.accountName],["Date",x=>x.bankDate],["Amount",x=>money(x.amount)],["Reference",x=>x.reference]],$("bankTable"));$("refreshBtn").onclick=refreshCurrent;
+}
+
+
+async function suppliersPage(host,refreshBtn){
+ const rows=await getCollection("suppliers");host.innerHTML=formCard("Register Supplier",field("supName","Supplier / company name")+field("supPhone","Phone number")+field("supEmail","Email address","email")+field("supAddress","Address"),"Save supplier","supplierForm")+tablePanel("Supplier Records",rows,[],refreshBtn);$("refreshBtn").onclick=refreshCurrent;
+ $("supplierForm").onsubmit=async e=>{e.preventDefault();const d={name:$("supName").value.trim(),phone:$("supPhone").value.trim(),email:$("supEmail").value.trim(),address:$("supAddress").value.trim()};if(!d.name)return setStatus("Enter supplier name.",true);try{await addRecord("suppliers",d);loaded.delete("suppliers");setStatus("Supplier saved.");await renderPage()}catch(err){setStatus(err.message,true)}};
+ renderTable(rows,[["Supplier",x=>x.name],["Phone",x=>x.phone],["Email",x=>x.email],["Address",x=>x.address]],$("recordTable"));
+}
+async function invoicesPage(host,refreshBtn){
+ const rows=await getCollection("invoices");const total=rows.reduce((n,x)=>n+Number(x.total||0),0),paid=rows.reduce((n,x)=>n+Number(x.paid||0),0),balance=rows.reduce((n,x)=>n+Number(x.balance||0),0);
+ host.innerHTML=panel("Invoice Summary",'<div class="metric-grid">'+metric("Total Invoiced",total,"▤","blue")+metric("Payments Received",paid,"✓","green")+metric("Outstanding",balance,"!","purple")+'</div>')+panel("Invoices",'<input class="search" id="recordSearch" placeholder="Search invoices…"><div id="recordTable"></div>',refreshBtn);$("refreshBtn").onclick=refreshCurrent;
+ const draw=a=>{$("recordTable").innerHTML=a.length?'<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Paid</th><th>Balance</th><th>Date</th><th></th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+esc(x.invoiceNo||x.id)+'</td><td>'+esc(x.customerName)+'</td><td>'+money(x.total)+'</td><td>'+money(x.paid)+'</td><td>'+money(x.balance)+'</td><td>'+esc(dateText(x.createdAt))+'</td><td><button class="btn secondary" data-payment="'+esc(x.id)+'">Record payment</button></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No invoices found.</div>';};
+ draw(rows);$("recordSearch").oninput=e=>draw(rows.filter(x=>JSON.stringify(x).toLowerCase().includes(e.target.value.toLowerCase())));
+ $("recordTable").querySelectorAll("[data-payment]").forEach(b=>b.onclick=async()=>{const x=rows.find(v=>v.id===b.dataset.payment);if(!x)return;const raw=prompt("Enter additional payment amount (MK):","");if(raw===null)return;const amount=Number(raw),oldPaid=Number(x.paid||0),newPaid=oldPaid+amount;if(!Number.isFinite(amount)||amount<=0||newPaid>Number(x.total||0))return alert("Enter a valid amount not exceeding the invoice balance.");try{await db.doc(path("invoices")+"/"+x.id).update({paid:newPaid,balance:Number(x.total)-newPaid,updatedAt:stamp()});loaded.delete("invoices");setStatus("Invoice payment updated.");await renderPage()}catch(err){setStatus(err.message,true)}});
+}
+async function cashbookPage(host,refreshBtn){
+ const rows=await getCollection("cashbook"),income=rows.filter(x=>x.type==="income").reduce((n,x)=>n+Number(x.amount||0),0),out=rows.filter(x=>x.type==="expense").reduce((n,x)=>n+Number(x.amount||0),0);
+ host.innerHTML=panel("Cashbook Summary",'<div class="metric-grid">'+metric("Recorded Income",income,"↗","green")+metric("Recorded Outgoing",out,"−")+metric("Net Recorded",income-out,"▤","blue")+'</div>')+formCard("Add Cashbook Entry",selectInput("cashType","Entry type",'<option value="income">Income</option><option value="expense">Expense</option>')+field("cashDesc","Description")+field("cashAmount","Amount (MK)","number")+field("cashRef","Reference"),"Save entry","cashForm")+tablePanel("Cashbook History",rows,[],refreshBtn);$("refreshBtn").onclick=refreshCurrent;
+ $("cashForm").onsubmit=async e=>{e.preventDefault();const d={type:$("cashType").value,description:$("cashDesc").value.trim(),amount:Number($("cashAmount").value),reference:$("cashRef").value.trim()};if(!d.description||!Number.isFinite(d.amount)||d.amount<=0)return setStatus("Enter a description and positive amount.",true);try{await addRecord("cashbook",d);loaded.delete("cashbook");setStatus("Cashbook entry saved.");await renderPage()}catch(err){setStatus(err.message,true)}};
+ renderTable(rows,[["Type",x=>x.type],["Description",x=>x.description],["Amount",x=>money(x.amount)],["Reference",x=>x.reference],["Date",x=>dateText(x.createdAt)]],$("recordTable"));
+}
+async function staffPage(host,refreshBtn){
+ const [members,manual]=await Promise.all([getCollection("members"),getPrivateType("staff")]);const rows=[...members.map(x=>({...x,staffSource:"App account"})),...manual.map(x=>({...x,staffSource:"Manual staff"}))];
+ host.innerHTML=panel("Staff & Team Members",'<p class="muted">App accounts and manually registered staff are shown here. Account permissions remain controlled by the secure member records.</p><div id="recordTable"></div>',refreshBtn);$("refreshBtn").onclick=refreshCurrent;
+ renderTable(rows,[["Name",x=>x.name],["Email",x=>x.email],["Role",x=>x.role||"Staff"],["Type",x=>x.staffSource],["Status",x=>x.active===false?"Inactive":"Active"]],$("recordTable"));
+}
+async function privateEntryPage(host,type,refreshBtn){
+ const title={attendance:"Staff Attendance",payroll:"Salaries & Payroll",asset:"Business Assets"}[type],rows=await getPrivateType(type);
+ let fields="",cols=[];
+ if(type==="asset"){fields=field("privateName","Asset name")+field("privateCategory","Category")+field("privateQty","Quantity","number")+field("privateValue","Purchase value (MK)","number")+field("privateDate","Purchase date","date")+field("privateNote","Condition / location");cols=[["Asset",x=>x.name],["Category",x=>x.category],["Quantity",x=>x.quantity],["Purchase value",x=>money(x.purchaseValue)],["Date",x=>x.purchaseDate]]}
+ if(type==="attendance"){fields=field("privateName","Staff member")+field("privateDate","Attendance date","date")+selectInput("privateStatus","Status",'<option>Present</option><option>Late</option><option>Absent</option><option>Leave</option>')+field("privateNote","Notes");cols=[["Staff",x=>x.staffName],["Date",x=>x.workDate],["Status",x=>x.status],["Notes",x=>x.note]]}
+ if(type==="payroll"){fields=field("privateName","Staff member")+field("privatePeriod","Pay period (YYYY-MM)","month")+field("privateBasic","Basic salary (MK)","number")+field("privateAllowance","Allowances (MK)","number")+field("privateDeduction","Deductions (MK)","number")+field("privateDate","Payment date","date")+selectInput("privateStatus","Payment status",'<option>Paid</option><option>Pending</option>');cols=[["Staff",x=>x.staffName],["Period",x=>x.payPeriod],["Status",x=>x.status],["Net pay",x=>money(x.netPay)],["Payment date",x=>x.paymentDate]]}
+ host.innerHTML=formCard("Add "+title,fields,"Save record","privateForm")+tablePanel(title,rows,cols,refreshBtn);$("refreshBtn").onclick=refreshCurrent;
+ $("privateForm").onsubmit=async e=>{e.preventDefault();let d={};if(type==="asset"){d={name:$("privateName").value.trim(),category:$("privateCategory").value.trim(),quantity:Number($("privateQty").value),purchaseValue:Number($("privateValue").value),purchaseDate:$("privateDate").value,condition:$("privateNote").value.trim()};if(!d.name||!Number.isInteger(d.quantity)||d.quantity<1||!Number.isFinite(d.purchaseValue)||d.purchaseValue<0)return setStatus("Enter valid asset details.",true)}if(type==="attendance"){d={staffName:$("privateName").value.trim(),workDate:$("privateDate").value,status:$("privateStatus").value,note:$("privateNote").value.trim()};if(!d.staffName||!d.workDate)return setStatus("Enter staff name and attendance date.",true)}if(type==="payroll"){const basicSalary=Number($("privateBasic").value),allowances=Number($("privateAllowance").value||0),deductions=Number($("privateDeduction").value||0);d={staffName:$("privateName").value.trim(),payPeriod:$("privatePeriod").value,basicSalary,allowances,deductions,netPay:basicSalary+allowances-deductions,paymentDate:$("privateDate").value,status:$("privateStatus").value};if(!d.staffName||!d.payPeriod||!Number.isFinite(d.netPay)||d.netPay<0)return setStatus("Enter valid payroll details.",true)}try{await db.collection(path("private")).add({...d,recordType:type,createdAt:stamp(),createdBy:businessUser.uid});loaded.delete("private:"+type);setStatus(title+" record saved.");await renderPage()}catch(err){setStatus(err.message,true)}};
+ renderTable(rows,cols,$("recordTable"));
 }
 
 function stamp(){return firebase.firestore.FieldValue.serverTimestamp()}
