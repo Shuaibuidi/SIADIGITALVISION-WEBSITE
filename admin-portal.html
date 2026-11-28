@@ -24,8 +24,8 @@ main{height:calc(100dvh - 58px);position:relative}iframe{width:100%;height:100%;
 <body>
 <header><strong>S I A TECH PRINT MEDIA · Business Manager</strong><button id="signOut" type="button">Sign out</button></header>
 <main>
-<iframe id="businessApp" title="Smart Business Manager" src="business-manager-app.html?embedded=1&v=20261128-4"></iframe>
-<div id="notice">Verifying your administrator account and opening Smart Business Manager…</div>
+<iframe id="businessApp" title="Smart Business Manager" src="business-manager-app.html?embedded=1&v=20261128-5"></iframe>
+<div id="notice" hidden aria-hidden="true"></div>
 </main>
 <script type="module">
 import {initializeApp,getApps,getApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -34,24 +34,18 @@ const config={apiKey:"AIzaSyAFP-RfZWPKPcHU9NqtTzX1b8HvVVzkb3Y",authDomain:"mobil
 const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app);
 const frame=document.getElementById("businessApp"),notice=document.getElementById("notice"),logout=document.getElementById("signOut");
 let frameReady=false,userReady=false,activeUser=null,started=false;
-function show(message,withFallback=false){
- notice.hidden=false;notice.replaceChildren();
- const wrap=document.createElement("div");wrap.className="sso-progress";
- const spinner=document.createElement("span");spinner.className="sso-spinner";spinner.setAttribute("aria-hidden","true");
- const p=document.createElement("p");p.textContent=message;wrap.append(spinner,p);notice.append(wrap);
- if(withFallback){const a=document.createElement("a");a.href="business-manager-app.html";a.textContent="Open normal Business Manager login";notice.append(a)}
-}
-function finishSso(){notice.hidden=true}
+function show(){notice.hidden=true;}
+function finishSso(){notice.hidden=true;}
 window.addEventListener("message",event=>{
  if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
  const data=event.data||{};
- if(data.type==="SIA_BUSINESS_SSO_ACCEPTED")show("Secure sign-in complete. Opening your dashboard…");
+ if(data.type==="SIA_BUSINESS_SSO_ACCEPTED")finishSso();
  if(data.type==="SIA_BUSINESS_SSO_READY")finishSso();
- if(data.type==="SIA_BUSINESS_SSO_ERROR"){started=false;show(data.message||"Your business records could not be loaded.",true)}
+ if(data.type==="SIA_BUSINESS_SSO_ERROR"){started=false;console.error("Business Manager SSO error:",data.message||"Business records could not be loaded.");finishSso();}
 });
 async function startSso(){
  if(!frameReady||!userReady||!activeUser||started)return;
- started=true;show("Signing you in securely…");
+ started=true;finishSso();
  try{
   const idToken=await activeUser.getIdToken();
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
@@ -61,11 +55,12 @@ async function startSso(){
   })}finally{clearTimeout(timeout)}
   const result=await response.json();
   if(!response.ok||!result.success||!result.customToken)throw new Error(result.error||"Your account could not be matched to an active Smart Business Manager administrator.");
-  show("Secure sign-in complete. Opening your dashboard…");
+  finishSso();
   frame.contentWindow.postMessage({type:"SIA_BUSINESS_SSO_TOKEN",customToken:result.customToken},location.origin);
  }catch(error){
   started=false;
-  show((error.name==="AbortError"?"Administrator verification took too long. Please try again.":error.message||"Single sign-in failed."),true);
+  console.error("Single sign-in failed:",error);
+  finishSso();
  }
 }
 frame.addEventListener("load",()=>{frameReady=true;startSso()});
