@@ -69,7 +69,173 @@ body{margin:0;color:#171717;font-family:Arial,Helvetica,sans-serif}
 .register-prompt{text-align:center!important;color:#17365e!important;font-size:19px!important;font-weight:750!important;margin:0!important}
 .register-prompt button{border:0!important;background:transparent!important;color:#0752bb!important;font:inherit!important;font-weight:900!important;padding:5px!important}
 #registerPanel .login-gradient{height:72px!important;font-size:21px!important}
-@media(max-width:560px){#authArea{padding:4px 0!important}.icon-input{height:68px!important;gap:13px!important;padding:0 15px!important}.icon-input>span{width:40px!important;flex-basis:40px!important;font-size:25px!important}.icon-input input{font-size:16px!important}.login-gradient{height:76px!important;font-size:26px!important}.forgot-link{font-size:17px!important}.register-prompt{font-size:16px!important}}</style><link rel="stylesheet" href="marketplace.css?v=1"><link rel="stylesheet" href="/brand-system.css?v=20261128">
+@media(max-width:560px){#authArea{padding:4px 0!important}.icon-input{height:68px!important;gap:13px!important;padding:0 15px!important}.icon-input>span{width:40px!important;flex-basis:40px!important;font-size:25px!important}.icon-input input{font-size:16px!important}.login-gradient{height:76px!important;font-size:26px!important}.forgot-link{font-size:17px!important}.register-prompt{font-size:16px!important}}
+/* Customer account reference design — orange SIA Digital Vision desktop dashboard */
+:root{--ref-orange:#f36b21;--ref-orange-dark:#e85e12;--ref-ink:#202b3c;--ref-muted:#66717e;--ref-border:#e4e7ec;--ref-bg:#f2f3f6}
+html,body{min-height:100%;background:var(--ref-bg)!important;color:var(--ref-ink)!important;font-family:Arial,Helvetica,sans-serif}
+.customer-site-header{background:#fff;box-shadow:0 2px 8px #17212d12;position:relative;z-index:4}
+.customer-header-top{max-width:1500px;min-height:72px;margin:auto;padding:8px 3.2%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.customer-brand{display:flex;align-items:center;gap:12px;color:#111!important;text-decoration:none}
+.customer-brand img{width:66px;height:54px;object-fit:contain}
+.customer-brand b{display:block;font-size:24px;line-height:1.1;font-weight:900}
+.customer-brand small{display:block;font-size:12px;color:#343434;margin-top:3px}
+.customer-header-contact{display:flex;align-items:center;gap:24px;font-size:13px;color:#182333}
+.customer-header-contact i{height:28px;width:1px;background:#202b3c}
+.customer-main-nav{min-height:51px;border-top:1px solid #eceef1;display:flex;align-items:center;gap:7px;padding:0 2.7%;background:#fff}
+.customer-main-nav>a{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;color:#182333!important;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none;border-radius:11px}
+.customer-main-nav>a.active{background:var(--ref-orange);color:#fff!important;min-width:164px}
+.customer-main-nav>a:hover{background:#fff1e8;color:var(--ref-orange)!important}
+.customer-main-nav .nav-fill{flex:1}
+.customer-main-nav>button{border:0;border-radius:11px;background:var(--ref-orange);color:#fff;padding:14px 22px;font-weight:800;white-space:nowrap;cursor:pointer}
+.customer-account-hero{background:linear-gradient(110deg,#f36b00,#ff8a00 56%,#f7a33d);color:#fff;overflow:hidden;position:relative}
+.customer-account-hero:after{content:"";position:absolute;right:-3%;top:-60%;width:48%;height:220%;background:linear-gradient(130deg,transparent 34%,#fff 34.5%,#fff 39%,#f8f8f8 39.5%,#f8f8f8 46%,transparent 46.5%);transform:skewX(-18deg);opacity:.95}
+.customer-hero-inner{max-width:1500px;min-height:138px;margin:auto;padding:20px 5%;display:flex;align-items:center;gap:28px;position:relative;z-index:1}
+.hero-user-icon{width:82px;height:82px;border-radius:50%;background:#fff;color:var(--ref-orange);display:grid;place-items:center;font-size:48px;flex:none}
+.customer-hero-inner h1{font-size:39px;line-height:1.1;margin:0 0 5px;font-weight:900}
+.customer-hero-inner p{font-size:17px;margin:0}
+.hero-device-art{margin-left:auto;font-size:72px;filter:drop-shadow(0 8px 8px #65300033)}
+.shell{display:block!important;width:calc(100% - 40px)!important;max-width:1500px!important;min-height:0!important;margin:18px auto 28px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important}
+.shell>.main{width:100%;padding:0!important}
+#authArea{max-width:620px!important;margin:38px auto!important;background:#fff;padding:30px!important;border-radius:12px!important;box-shadow:0 3px 14px #182b4310}
+#dashboard:not(.hidden){display:block!important;width:100%;max-width:none!important;margin:0!important;padding:0!important}
+.customer-dashboard{display:flex;flex-direction:column;gap:14px}
+.customer-card{min-width:0;background:#fff;border:1px solid var(--ref-border);border-radius:13px;padding:19px 20px;box-shadow:0 2px 8px #182b430d}
+.customer-card h2{font-size:19px;font-weight:900;color:#172238;margin:0 0 7px}
+.customer-card>.muted,.customer-card form>.muted{margin:0 0 12px;font-size:12px;line-height:1.5;color:#53606e}
+.account-top-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:13px}
+.account-summary-card{padding:17px 20px}
+.account-summary-card h2{font-size:19px}
+.account-details{border:1px solid #e2e5ea;border-radius:9px;overflow:hidden;margin-top:8px}
+.account-detail-row{display:grid;grid-template-columns: minmax(150px,.9fr) minmax(0,1.1fr);align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid #e6e8ec;font-size:12px}
+.account-detail-row:last-child{border-bottom:0}
+.account-detail-row b{font-size:12px;overflow-wrap:anywhere}
+.signed-in-pill{justify-self:start;background:#20a66a;color:white;border-radius:20px;padding:4px 9px;font-size:10px!important}
+.security-card{padding:14px 20px;overflow:hidden;background:linear-gradient(145deg,#fff,#f8fffb)}
+.security-message{display:flex;align-items:center;gap:12px;background:#eaf9f0;padding:13px 14px;border-radius:8px;font-size:13px}
+.security-check{width:30px;height:30px;border-radius:50%;background:#20a66a;color:#fff;display:grid;place-items:center;font-size:21px;font-weight:900;flex:none}
+.security-art{height:105px;display:flex;align-items:center;justify-content:center;position:relative}
+.security-art span{font-size:92px;line-height:1;color:#20a66a;filter:drop-shadow(0 5px 5px #0b6d3b22)}
+.security-art i{position:absolute;color:#fff;font-style:normal;font-size:42px;font-weight:900;top:34px}
+.customer-profile-notice{margin:0!important}
+.profile-support-grid{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(230px,.95fr);gap:13px}
+.profile-card{padding:16px 20px}
+.profile-card>h2{margin-bottom:5px}
+.profile-card>.muted{text-align:center;font-size:11px!important;margin-bottom:10px!important}
+.profile-fields-layout{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:center}
+.profile-avatar{text-align:center;color:#596574;font-size:11px}
+.avatar-circle{width:108px;height:108px;border-radius:50%;background:#fff0e6;color:var(--ref-orange);display:grid;place-items:center;font-size:69px;margin:0 auto 8px}
+.profile-avatar small{font-size:11px;line-height:1.4}
+.profile-inputs{min-width:0}
+.profile-two-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.customer-dashboard .field{margin:8px 0}
+.customer-dashboard .field label{font-size:11px;margin-bottom:5px;color:#202b3c}
+.customer-dashboard .field input,.customer-dashboard .field textarea,.customer-dashboard .field select{width:100%;min-width:0;border:1px solid #d6d9df;border-radius:7px;padding:10px 12px;font-size:12px;background:#fff;color:#253142}
+.customer-dashboard .field input{height:39px}
+.customer-dashboard .field textarea{min-height:61px;resize:vertical}
+.profile-save-row{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.profile-save-row .submit{width:auto;min-width:190px;margin:0;padding:13px 17px}
+.profile-save-row .message{margin:0;flex:1}
+.support-card{background:linear-gradient(145deg,#fff8f2,#fff0e4);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:20px 23px}
+.support-art{font-size:64px;text-align:right;color:var(--ref-orange);line-height:1}
+.support-card h2{font-size:21px;margin:0 0 8px}
+.support-card p{font-size:13px;line-height:1.5;margin:0 0 18px;max-width:180px}
+.support-card>a{display:block;text-align:center;padding:11px;border:1.5px solid var(--ref-orange);border-radius:24px;color:var(--ref-orange)!important;font-size:13px;font-weight:900;text-decoration:none}
+.order-feature-card{background:linear-gradient(105deg,#fff 0%,#fff 72%,#fff4eb 72%);padding:16px 20px}
+.order-feature-content{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(180px,1fr);gap:20px;align-items:center}
+.order-form-reference h2{font-size:19px;margin:0 0 6px}
+.order-form-reference>.muted{margin:0 0 12px}
+.order-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.order-form-grid .field{margin:5px 0}
+.order-form-grid .order-details-field{grid-column:1/-1}
+.order-form-grid .order-details-field textarea{min-height:54px}
+.order-form-reference>.submit{margin:5px 0 0;width:100%;background:var(--ref-orange)!important;border-radius:7px;height:40px;padding:10px}
+.order-promo{text-align:center;padding:8px 8px 10px}
+.cart-illustration{font-size:92px;line-height:1.2;color:var(--ref-orange);filter:drop-shadow(0 5px 3px #e95e1b18)}
+.order-promo h2{font-size:22px;line-height:1.15;margin:7px 0}
+.order-promo p{font-size:13px;margin:8px 0}
+.account-lower-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:13px}
+.account-lower-grid>.customer-card{padding:16px 19px}
+.account-lower-grid>.customer-card:nth-child(3),.account-lower-grid>.customer-card:nth-child(4){min-height:190px}
+.card-heading-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-heading-row h2{margin:0}
+.mark-read-btn{border:1px solid #e2e6eb;background:#fff;color:var(--ref-orange);border-radius:7px;padding:7px 11px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.customer-order-tools{display:grid;grid-template-columns:minmax(0,1fr) 125px 125px;gap:8px;margin:10px 0}
+.customer-order-tools input,.customer-order-tools select{min-width:0;width:100%;padding:9px;border:1px solid #d7dce3;border-radius:7px;background:#fff;font-size:11px}
+.customer-order-overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.customer-order-stat{padding:11px 7px;border-radius:8px}
+.customer-order-stat strong{font-size:22px}
+.customer-order-stat span{font-size:10px}
+.invoice-overview{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
+.invoice-stat{padding:11px;border-radius:8px}
+.customer-dashboard .order-panel,.customer-dashboard .dashboard{margin:0}
+.customer-dashboard .order-list{margin-top:9px}
+.customer-dashboard .order-item{border-radius:8px;margin:7px 0;padding:10px}
+.customer-payment-note{margin:0!important;background:#fff8ef!important;border-color:#ffe0c7!important;color:#70431f!important}
+.customer-signout{width:auto;align-self:flex-end;background:#273442!important;margin:0!important;padding:11px 20px!important}
+.customer-site-footer{background:#1f2937;color:#fff;padding:19px 3%}
+.customer-footer-inner{max-width:1500px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.customer-footer-inner>b,.customer-footer-inner>strong{font-size:12px;white-space:nowrap}
+.customer-footer-inner>strong{font-style:italic}
+.customer-footer-inner>i{height:26px;width:1px;background:#89929d}
+.customer-footer-inner>div{display:flex;gap:12px}
+.customer-footer-inner>div a{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;color:#fff!important;font-weight:900;font-size:17px;background:#2563eb;text-decoration:none}
+.customer-footer-inner>div a:nth-child(2){background:#20a66a}.customer-footer-inner>div a:nth-child(3){background:#e11d48}.customer-footer-inner>div a:nth-child(4){background:#0ea5e9}
+.shell>.main>.legal{display:none}
+#signOutBtn{display:none!important}
+@media(max-width:850px){
+ .customer-header-contact{gap:12px;font-size:11px}
+ .customer-main-nav{overflow-x:auto;gap:2px;padding:0 10px}
+ .customer-main-nav>a{font-size:11px;padding:13px 11px}
+ .account-top-grid{grid-template-columns:1fr 1fr}
+ .profile-support-grid{grid-template-columns:minmax(0,2fr) minmax(190px,1fr)}
+ .profile-fields-layout{grid-template-columns:100px minmax(0,1fr);gap:10px}
+ .avatar-circle{width:85px;height:85px;font-size:56px}
+ .order-feature-content{grid-template-columns:minmax(0,3fr) minmax(140px,1fr)}
+ .account-lower-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+ .customer-header-top{min-height:62px;padding:7px 12px}
+ .customer-brand img{width:48px;height:42px}
+ .customer-brand b{font-size:17px}.customer-brand small{font-size:9px}
+ .customer-header-contact{display:none}
+ .customer-main-nav{min-height:45px;overflow-x:auto;justify-content:flex-start}
+ .customer-main-nav>a{font-size:10px;padding:12px 10px}
+ .customer-main-nav>a.active{min-width:auto}
+ .customer-main-nav>button{padding:11px 13px;font-size:10px}
+ .customer-hero-inner{min-height:104px;padding:15px 18px;gap:13px}
+ .hero-user-icon{width:58px;height:58px;font-size:34px}
+ .customer-hero-inner h1{font-size:27px}.customer-hero-inner p{font-size:12px}
+ .hero-device-art{font-size:35px}
+ .shell{width:calc(100% - 20px)!important;margin:11px auto 18px!important}
+ .customer-dashboard{gap:10px}
+ .customer-card{padding:14px;border-radius:10px}
+ .customer-card h2{font-size:16px}
+ .account-top-grid,.profile-support-grid,.account-lower-grid{grid-template-columns:1fr;gap:10px}
+ .account-detail-row{grid-template-columns:minmax(115px,.8fr) minmax(0,1.2fr);font-size:11px;padding:8px}
+ .account-detail-row b{font-size:11px}
+ .security-art{height:76px}.security-art span{font-size:68px}.security-art i{font-size:30px;top:26px}
+ .profile-fields-layout{grid-template-columns:76px minmax(0,1fr);gap:9px}
+ .avatar-circle{width:67px;height:67px;font-size:43px}
+ .profile-avatar small{font-size:9px}
+ .profile-two-fields{grid-template-columns:1fr;gap:0}
+ .customer-dashboard .field input{height:42px}
+ .profile-save-row{display:block}
+ .profile-save-row .submit{width:100%;margin-top:8px}
+ .order-feature-card{background:#fff}
+ .order-feature-content{grid-template-columns:1fr}
+ .order-promo{display:none}
+ .order-form-grid{grid-template-columns:1fr 1fr;gap:0 9px}
+ .order-form-grid .order-details-field{grid-column:1/-1}
+ .order-form-reference h2{font-size:16px}
+ .customer-order-tools{grid-template-columns:1fr 1fr}
+ .customer-order-tools input{grid-column:1/-1}
+ .customer-order-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .customer-footer-inner{flex-wrap:wrap;justify-content:center;text-align:center;gap:12px}
+ .customer-footer-inner>b,.customer-footer-inner>strong{font-size:10px}
+ .customer-footer-inner>i{display:none}
+ .customer-footer-inner>div{width:100%;justify-content:center}
+}
+</style><link rel="stylesheet" href="marketplace.css?v=1"><link rel="stylesheet" href="/brand-system.css?v=20261128">
 <link rel="stylesheet" href="/brand-system.css?v=20261128">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -121,7 +287,14 @@ body:has(#dashboard:not(.hidden)) .main{width:100%!important;max-width:none!impo
 </style>
 </head><body>
 <div class="top"><a href="index.html">Visit website ↗</a></div>
-<main class="shell">
+<header class="customer-site-header">
+ <div class="customer-header-top">
+  <a class="customer-brand" href="index.html"><img src="/sia-logo.svg" alt="SIA Digital Vision logo"><span><b>SIA Digital Vision</b><small>Your Vision... Our Priority</small></span></a>
+  <div class="customer-header-contact"><span>✉ &nbsp; support@siadigitalvision.web.app</span><i></i><span>♟ &nbsp; <b>My Account</b>⌄</span></div>
+ </div>
+ <nav class="customer-main-nav"><a href="index.html">⌂ &nbsp; Home</a><a class="active" href="account.html">♟ &nbsp; My Account</a><a href="account.html#ordersList">▤ &nbsp; Orders</a><a href="index.html#services">♧ &nbsp; Services</a><a href="index.html#about">▦ &nbsp; About</a><a href="index.html#contact">✉ &nbsp; Contact</a><span class="nav-fill"></span><button id="headerSignOutBtn" type="button">⇥ &nbsp; Sign Out</button></nav>
+</header>
+<section class="customer-account-hero"><div class="customer-hero-inner"><div class="hero-user-icon">♟</div><div><h1>My Account</h1><p>Manage your profile, orders and more</p></div><div class="hero-device-art">💻　📱</div></div></section>\n<main class="shell">
 <section class="main">
 <div id="authArea" class="social-auth-area">
 <div id="loginPanel"><h1 class="form-title">Sign in</h1><div id="notice" class="message" role="status" aria-live="polite"></div>
@@ -138,16 +311,71 @@ body:has(#dashboard:not(.hidden)) .main{width:100%!important;max-width:none!impo
 <label class="icon-input"><span>🔒</span><input id="registerConfirmPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="Confirm password"></label>
 <button class="submit login-gradient" type="submit">Create account</button></form>
 <div class="auth-divider"></div><p class="register-prompt">Already have an account? <button type="button" id="showLoginBtn">Sign in here</button></p></div></div>
-<div id="dashboard" class="hidden"><h2 class="form-title">Your account</h2><p class="muted">You are signed in to SIA Digital Vision.</p><div id="emailVerificationNotice" class="message error hidden">Your email address is not verified yet. Tap below to receive a verification link.</div>
-<button id="sendVerificationBtn" class="linkbtn hidden" type="button">Send Verification Email</button><div class="dashboard"><div class="dash-row"><span>Customer name</span><b id="dashName">—</b></div><div class="dash-row"><span>Email address</span><b id="dashEmail">—</b></div><div class="dash-row"><span>Account status</span><b style="color:#0b9d68">Signed in</b></div>
-<div class="dash-row"><span>Account ID (for support)</span><b id="dashUid" style="font-size:10px;overflow-wrap:anywhere">—</b></div></div><div id="profileNotice" class="message"></div><form id="profileForm" class="dashboard"><h3 style="margin:0 0 5px;color:var(--navy);font-size:17px">Your profile details</h3><p class="muted">Keep your contact information up to date so we can reach you about your services and orders.</p><div class="field"><label for="profileFullName">Full name</label><input id="profileFullName" type="text" autocomplete="name" required minlength="2" placeholder="Your full name"></div><div class="field"><label for="profilePhone">Phone number</label><input id="profilePhone" type="tel" autocomplete="tel" placeholder="e.g. 0999 123 456"></div><div class="field"><label for="profileAddress">Address / Location</label><textarea id="profileAddress" autocomplete="street-address" placeholder="Your area, town or delivery address"></textarea></div><button class="submit" id="saveProfileBtn" type="submit">Save profile details</button><div id="profileSaveNotice" class="message"></div></form>
-<form id="orderForm" class="order-panel" data-section="place-order"><h3>Place a service or product order</h3><p class="muted">Choose what you need and send your request to our team. We will confirm availability, price and collection or delivery arrangements.</p><div id="cartOrderSummary" class="hidden"></div>
-<div class="field"><label for="orderType">Order type</label><select id="orderType" required><option value="Service">Service request</option><option value="Product">Product / accessory order</option></select></div>
-<div class="field"><label for="orderName">Choose from our catalogue</label><select id="orderName" required><option value="">Loading catalogue items…</option></select></div>
-<div class="field"><label for="orderQuantity">Quantity</label><input id="orderQuantity" type="number" min="1" step="1" value="1" required></div>
-<div class="field"><label for="orderDetails">Additional details</label><textarea id="orderDetails" required maxlength="1200" placeholder="Describe the service you need, device model, product specifications or any other details."></textarea></div>
-<button class="submit" id="placeOrderBtn" type="submit">Submit order request</button><div id="orderNotice" class="message"></div></form>
-<div class="order-panel"><div class="updates-heading"><h3>Notifications <span id="orderUnreadBadge" class="unread-badge" hidden></span></h3><button class="mark-read-btn" id="markUpdatesReadBtn" type="button" hidden>Mark all as read</button></div><p class="muted">See order status changes and messages from our team in one place.</p><div id="orderUpdatesList" class="order-list"><div class="empty-orders">Loading order updates…</div></div></div><div class="order-panel"><h3>Order overview</h3><p class="muted">A quick summary of your current order progress.</p><div class="customer-order-overview"><div class="customer-order-stat"><strong id="overviewPending">0</strong><span>Pending</span></div><div class="customer-order-stat"><strong id="overviewProgress">0</strong><span>In progress</span></div><div class="customer-order-stat"><strong id="overviewReady">0</strong><span>Ready for collection</span></div><div class="customer-order-stat"><strong id="overviewCompleted">0</strong><span>Completed</span></div></div></div><div class="order-panel"><h3>My orders</h3><p class="muted">View your submitted service and product requests and their latest status.</p><div class="customer-order-tools" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,180px) minmax(125px,155px);gap:8px;margin:12px 0"><input id="customerOrderSearch" type="search" placeholder="Search my orders" aria-label="Search my orders" style="min-width:0;padding:10px;border:1px solid #d7e1ed;border-radius:8px"><select id="customerOrderStatus" aria-label="Filter my orders" style="padding:10px;border:1px solid #d7e1ed;border-radius:8px"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="in progress">In progress</option><option value="ready for collection">Ready for collection</option><option value="completed">Completed</option><option value="rejected">Rejected</option></select><select id="customerOrderSort" aria-label="Sort my orders" style="padding:10px;border:1px solid #d7e1ed;border-radius:8px"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div><div id="customerOrderCount" class="muted" aria-live="polite">Your orders</div><button class="linkbtn" id="refreshOrdersBtn" type="button">Refresh my orders</button><div id="ordersList" class="order-list"><div class="empty-orders">Loading your orders…</div></div></div><div class="order-panel"><h3>My invoices & payments</h3><p class="muted">View invoices issued for your orders, payments received and any remaining balance.</p><div class="invoice-overview"><div class="invoice-stat"><strong id="invoiceCount">0</strong><span>Total invoices</span></div><div class="invoice-stat"><strong id="invoicePaidCount">0</strong><span>Fully paid</span></div><div class="invoice-stat"><strong id="invoiceDueCount">0</strong><span>With balance due</span></div><div class="invoice-stat invoice-balance-stat"><strong id="invoiceBalanceSummary">—</strong><span>Total outstanding</span></div></div><button class="linkbtn" id="refreshInvoicesBtn" type="button">Refresh my invoices</button><div id="customerInvoices" class="order-list"><div class="empty-orders">Loading invoices…</div></div></div><div class="coming"><b>Payment information:</b> Orders are requests only until our team confirms them. We will issue an invoice with the amount due and record any payments against that invoice. There is no prepaid wallet.</div><button class="submit" id="signOutBtn" type="button">Sign out</button></div>
+<div id="dashboard" class="hidden customer-dashboard">
+<section class="account-top-grid">
+ <article class="customer-card account-summary-card">
+  <h2>🟠 Your Account</h2><p class="muted">You are signed in to SIA Digital Vision.</p>
+  <div id="emailVerificationNotice" class="message error hidden">Your email address is not verified yet. Tap below to receive a verification link.</div>
+  <button id="sendVerificationBtn" class="linkbtn hidden" type="button">Send Verification Email</button>
+  <div class="account-details">
+   <div class="account-detail-row"><span>Customer name:</span><b id="dashName">—</b></div>
+   <div class="account-detail-row"><span>Email address:</span><b id="dashEmail">—</b></div>
+   <div class="account-detail-row"><span>Account status:</span><b class="signed-in-pill">Signed in ✓</b></div>
+   <div class="account-detail-row"><span>Account ID (for support):</span><b id="dashUid">—</b></div>
+  </div>
+ </article>
+ <article class="customer-card security-card">
+  <div class="security-message"><span class="security-check">✓</span><b>Your customer profile is connected securely.</b></div>
+  <div class="security-art"><span>🛡️</span><i>✓</i></div>
+ </article>
+</section>
+<div id="profileNotice" class="message customer-profile-notice"></div>
+<section class="profile-support-grid">
+ <form id="profileForm" class="customer-card profile-card">
+  <h2>🟠 Your Profile Details</h2><p class="muted">Keep your contact information up to date so we can reach you about your services and orders.</p>
+  <div class="profile-fields-layout">
+   <div class="profile-avatar"><div class="avatar-circle">👤</div><small>Update your photo<br>(optional)</small></div>
+   <div class="profile-inputs">
+    <div class="profile-two-fields">
+     <div class="field"><label for="profileFullName">Full name</label><input id="profileFullName" type="text" autocomplete="name" required minlength="2" placeholder="Your full name"></div>
+     <div class="field"><label for="profilePhone">Phone number</label><input id="profilePhone" type="tel" autocomplete="tel" placeholder="e.g. 0999 123 456"></div>
+    </div>
+    <div class="field"><label for="profileAddress">Address / Location</label><textarea id="profileAddress" autocomplete="street-address" placeholder="Your area, town or delivery address"></textarea></div>
+    <div class="profile-save-row"><div id="profileSaveNotice" class="message"></div><button class="submit" id="saveProfileBtn" type="submit">▣ &nbsp; Save profile details</button></div>
+   </div>
+  </div>
+ </form>
+ <aside class="customer-card support-card">
+  <div class="support-art">🎧</div><h2>Need Help?</h2><p>Our support team is always here to help you.</p>
+  <a href="https://wa.me/265999290495?text=Hello%20S%20I%20A%20Digital%20Vision%2C%20I%20need%20assistance%20with%20my%20customer%20account." target="_blank" rel="noopener">➤ &nbsp; Contact Support</a>
+ </aside>
+</section>
+<section class="customer-card order-feature-card">
+ <div class="order-feature-content">
+  <form id="orderForm" class="order-form-reference" data-section="place-order">
+   <h2>🛒 Place a Service or Product Order</h2>
+   <p class="muted">Choose what you need and send your request to our team. We will confirm availability, price and collection or delivery arrangements.</p>
+   <div id="cartOrderSummary" class="hidden"></div>
+   <div class="order-form-grid">
+    <div class="field"><label for="orderType">Order type</label><select id="orderType" required><option value="Service">Service request</option><option value="Product">Product / accessory order</option></select></div>
+    <div class="field"><label for="orderName">Choose from our catalogue</label><select id="orderName" required><option value="">Loading catalogue items…</option></select></div>
+    <div class="field"><label for="orderQuantity">Quantity</label><input id="orderQuantity" type="number" min="1" step="1" value="1" required></div>
+    <div class="field order-details-field"><label for="orderDetails">Additional details</label><textarea id="orderDetails" required maxlength="1200" placeholder="Describe the service you need, device model, product specifications or any other details."></textarea></div>
+   </div>
+   <button class="submit" id="placeOrderBtn" type="submit">➤ &nbsp; Submit order request</button><div id="orderNotice" class="message"></div>
+  </form>
+  <aside class="order-promo"><div class="cart-illustration">🛒</div><h2>Fast &amp; Reliable Service</h2><p>Order with confidence!</p></aside>
+ </div>
+</section>
+<section class="account-lower-grid">
+ <article class="customer-card"><div class="card-heading-row"><h2>🔔 Notifications <span id="orderUnreadBadge" class="unread-badge" hidden></span></h2><button class="mark-read-btn" id="markUpdatesReadBtn" type="button" hidden>View all</button></div><p class="muted">See order status changes and messages from our team.</p><div id="orderUpdatesList" class="order-list"><div class="empty-orders">Loading order updates…</div></div></article>
+ <article class="customer-card"><h2>📊 Order Overview</h2><p class="muted">A quick summary of your current order progress.</p><div class="customer-order-overview"><div class="customer-order-stat"><strong id="overviewPending">0</strong><span>Pending</span></div><div class="customer-order-stat"><strong id="overviewProgress">0</strong><span>In Progress</span></div><div class="customer-order-stat"><strong id="overviewReady">0</strong><span>Ready for Collection</span></div><div class="customer-order-stat"><strong id="overviewCompleted">0</strong><span>Completed</span></div></div></article>
+ <article class="customer-card"><div class="card-heading-row"><h2>📋 My Orders</h2><button class="mark-read-btn" id="refreshOrdersBtn" type="button">View all orders</button></div><p class="muted">View your submitted service and product requests and their latest status.</p><div class="customer-order-tools"><input id="customerOrderSearch" type="search" placeholder="⌕ Search orders…" aria-label="Search my orders"><select id="customerOrderStatus" aria-label="Filter my orders"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="in progress">In progress</option><option value="ready for collection">Ready for collection</option><option value="completed">Completed</option><option value="rejected">Rejected</option></select><select id="customerOrderSort" aria-label="Sort my orders"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div><div id="customerOrderCount" class="muted" aria-live="polite">Your orders</div><div id="ordersList" class="order-list"><div class="empty-orders">Loading your orders…</div></div></article>
+ <article class="customer-card"><h2>▣ My Invoices &amp; Payments</h2><p class="muted">View invoices issued for your orders, payments received and any remaining balance.</p><div class="invoice-overview"><div class="invoice-stat"><strong id="invoiceCount">0</strong><span>Total Invoices</span></div><div class="invoice-stat"><strong id="invoicePaidCount">0</strong><span>Fully Paid</span></div><div class="invoice-stat"><strong id="invoiceDueCount">0</strong><span>With Balance Due</span></div><div class="invoice-stat invoice-balance-stat"><strong id="invoiceBalanceSummary">—</strong><span>Total Outstanding</span></div></div><button class="linkbtn" id="refreshInvoicesBtn" type="button">⟳ &nbsp; Refresh my invoices</button><div id="customerInvoices" class="order-list"><div class="empty-orders">Loading invoices…</div></div></article>
+</section>
+<div class="coming customer-payment-note"><b>Payment information:</b> Orders are requests only until our team confirms them. We will issue an invoice with the amount due and record any payments against that invoice. There is no prepaid wallet.</div>
+<button class="submit customer-signout" id="signOutBtn" type="button">Sign Out</button>
+</div>
 <p class="legal">Your password is handled by Firebase Authentication. Never share your password, payment PIN or verification codes with anyone.</p>
 </section></main>
 
@@ -460,7 +688,7 @@ $('refreshOrdersBtn').addEventListener('click',loadCustomerOrders);
 $('customerOrderSearch').addEventListener('input',applyCustomerOrderFilters);
 $('customerOrderStatus').addEventListener('change',applyCustomerOrderFilters);
 $('customerOrderSort').addEventListener('change',sortCustomerOrders);
-$('signOutBtn').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showMessage(friendlyError(e))}});
+$('signOutBtn').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showMessage(friendlyError(e))}});\n$('headerSignOutBtn')?.addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showMessage(friendlyError(e))}});
 if(cartMode){setCartOrderMode();const currentCart=readShoppingCart();if(currentCart.length){(async()=>{try{const entries=await Promise.all(currentCart.map(async x=>{const snap=await getDoc(doc(db,"catalogueItems",x.id));return [x.id,snap.exists()&&snap.data().active===true?{id:snap.id,...snap.data()}:null]}));const byId=new Map(entries);const lines=currentCart.map(x=>({...x,name:byId.get(x.id)?.name||"Unavailable item",type:byId.get(x.id)?.type==="product"?"Product":"Service"}));showCartSummary(lines)}catch(e){showCartSummary(currentCart.map(x=>({...x,name:"Catalogue item",type:"Item"})))}})()}else showCartSummary([])}
 onAuthStateChanged(auth,async user=>{if(user){const catalogueTask=loadOrderCatalogue().catch(error=>{console.error('Catalogue task failed:',error)});if(await redirectApprovedAdmin(user))return;$('authArea').classList.add('hidden');$('dashboard').classList.remove('hidden');updateEmailVerification(user);$('dashName').textContent=user.displayName||'Customer';$('dashEmail').textContent=user.email||'—';$('dashUid').textContent=user.uid||'Unavailable';await Promise.allSettled([ensureCustomerProfile(user),loadCustomerOrders(),loadCustomerInvoices(),catalogueTask])}else{$('authArea').classList.remove('hidden');$('dashboard').classList.add('hidden')}});
 
