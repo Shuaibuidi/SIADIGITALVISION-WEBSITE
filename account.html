@@ -284,6 +284,20 @@ body:has(#dashboard:not(.hidden)) .main{width:100%!important;max-width:none!impo
  #dashboard .customer-order-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
  #dashboard .dash-row{align-items:flex-start}
 }
+
+/* Mobile customer account and signed-out header corrections */
+#headerSignOutBtn{display:none}
+body:has(#dashboard:not(.hidden)) #headerSignOutBtn{display:inline-flex}
+@media(max-width:620px){
+ .shell{width:calc(100% - 24px)!important;max-width:none!important;margin:12px auto 22px!important}
+ .shell>.main{width:100%!important;max-width:none!important}
+ #authArea{width:100%!important;max-width:560px!important;margin:16px auto!important;padding:26px 20px!important;box-sizing:border-box!important}
+ #authArea .icon-input{height:60px!important;border-width:2px!important;padding:0 13px!important;gap:10px!important}
+ #authArea .icon-input>span{width:30px!important;flex-basis:30px!important;font-size:22px!important}
+ #authArea .icon-input input{font-size:15px!important}
+ #authArea .login-gradient{height:62px!important;font-size:22px!important;margin:10px 0 0!important}
+ .customer-site-footer{margin-top:28px}
+}
 </style>
 </head><body>
 <div class="top"><a href="index.html">Visit website ↗</a></div>
@@ -294,7 +308,8 @@ body:has(#dashboard:not(.hidden)) .main{width:100%!important;max-width:none!impo
  </div>
  <nav class="customer-main-nav"><a href="index.html">⌂ &nbsp; Home</a><a class="active" href="account.html">♟ &nbsp; My Account</a><a href="account.html#ordersList">▤ &nbsp; Orders</a><a href="index.html#services">♧ &nbsp; Services</a><a href="index.html#about">▦ &nbsp; About</a><a href="index.html#contact">✉ &nbsp; Contact</a><span class="nav-fill"></span><button id="headerSignOutBtn" type="button">⇥ &nbsp; Sign Out</button></nav>
 </header>
-<section class="customer-account-hero"><div class="customer-hero-inner"><div class="hero-user-icon">♟</div><div><h1>My Account</h1><p>Manage your profile, orders and more</p></div><div class="hero-device-art">💻　📱</div></div></section>\n<main class="shell">
+<section class="customer-account-hero"><div class="customer-hero-inner"><div class="hero-user-icon">♟</div><div><h1>My Account</h1><p>Manage your profile, orders and more</p></div><div class="hero-device-art">💻　📱</div></div></section>
+<main class="shell">
 <section class="main">
 <div id="authArea" class="social-auth-area">
 <div id="loginPanel"><h1 class="form-title">Sign in</h1><div id="notice" class="message" role="status" aria-live="polite"></div>
@@ -688,7 +703,8 @@ $('refreshOrdersBtn').addEventListener('click',loadCustomerOrders);
 $('customerOrderSearch').addEventListener('input',applyCustomerOrderFilters);
 $('customerOrderStatus').addEventListener('change',applyCustomerOrderFilters);
 $('customerOrderSort').addEventListener('change',sortCustomerOrders);
-$('signOutBtn').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showMessage(friendlyError(e))}});\n$('headerSignOutBtn')?.addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showMessage(friendlyError(e))}});
+$('signOutBtn').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showMessage(friendlyError(e))}});
+$('headerSignOutBtn')?.addEventListener('click',async()=>{try{await signOut(auth)}catch(e){showMessage(friendlyError(e))}});
 if(cartMode){setCartOrderMode();const currentCart=readShoppingCart();if(currentCart.length){(async()=>{try{const entries=await Promise.all(currentCart.map(async x=>{const snap=await getDoc(doc(db,"catalogueItems",x.id));return [x.id,snap.exists()&&snap.data().active===true?{id:snap.id,...snap.data()}:null]}));const byId=new Map(entries);const lines=currentCart.map(x=>({...x,name:byId.get(x.id)?.name||"Unavailable item",type:byId.get(x.id)?.type==="product"?"Product":"Service"}));showCartSummary(lines)}catch(e){showCartSummary(currentCart.map(x=>({...x,name:"Catalogue item",type:"Item"})))}})()}else showCartSummary([])}
 onAuthStateChanged(auth,async user=>{if(user){const catalogueTask=loadOrderCatalogue().catch(error=>{console.error('Catalogue task failed:',error)});if(await redirectApprovedAdmin(user))return;$('authArea').classList.add('hidden');$('dashboard').classList.remove('hidden');updateEmailVerification(user);$('dashName').textContent=user.displayName||'Customer';$('dashEmail').textContent=user.email||'—';$('dashUid').textContent=user.uid||'Unavailable';await Promise.allSettled([ensureCustomerProfile(user),loadCustomerOrders(),loadCustomerInvoices(),catalogueTask])}else{$('authArea').classList.remove('hidden');$('dashboard').classList.add('hidden')}});
 
