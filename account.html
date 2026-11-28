@@ -240,6 +240,19 @@ html,body{min-height:100%;background:var(--ref-bg)!important;color:var(--ref-ink
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<style id="signed-out-clean-login">
+/* Signed-out customer account: show only the sign-in/register area. Keep header and hero for signed-in customers. */
+body:has(#authArea:not(.hidden)) .customer-site-header,
+body:has(#authArea:not(.hidden)) .customer-account-hero{display:none!important}
+body:has(#authArea:not(.hidden)){background:#f2f3f6!important;min-height:100vh!important}
+body:has(#authArea:not(.hidden)) .shell{width:100%!important;max-width:none!important;min-height:0!important;margin:0 auto!important;padding:0 16px!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+body:has(#authArea:not(.hidden)) .shell>.main{width:100%!important;max-width:none!important;padding:0!important}
+body:has(#authArea:not(.hidden)) #authArea{width:min(584px,100%)!important;max-width:584px!important;margin:32px auto!important;padding:30px!important;background:#fff!important;border:1px solid #edf0f4!important;border-radius:12px!important;box-shadow:0 3px 14px #182b4310!important}
+@media(max-width:560px){
+ body:has(#authArea:not(.hidden)) .shell{padding:0 14px!important}
+ body:has(#authArea:not(.hidden)) #authArea{margin:24px auto!important;padding:24px 18px!important}
+}
+</style>
 <style id="account-login-final">
 /* Final account-page rules load after the shared site stylesheet so the legacy form styling cannot override this page. */
 #authArea #loginPanel .form-title,#authArea #registerPanel .form-title{color:#123b78!important;font-size:30px!important;font-weight:850!important;text-align:center!important;margin:0 0 28px!important}
