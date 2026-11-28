@@ -579,6 +579,15 @@ body{
 }
 @media print{#appHeader.premium-header{display:none!important}}
 
+
+/* Mobile navigation: show four readable destinations at a time; swipe for the rest. */
+#nav{scrollbar-width:none!important;scrollbar-color:transparent transparent!important;scroll-behavior:smooth;overscroll-behavior-x:contain}
+#nav::-webkit-scrollbar{display:none!important}
+@media(max-width:600px){
+ #nav{gap:6px;padding-left:8px;padding-right:8px}
+ #nav button{flex:0 0 calc((100vw - 46px)/4)!important;width:calc((100vw - 46px)/4)!important;min-width:calc((100vw - 46px)/4)!important;max-width:calc((100vw - 46px)/4)!important;min-height:66px;padding:6px 3px;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+ #nav button .nav-icon{font-size:22px}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -635,7 +644,7 @@ window.addEventListener("message",async event=>{
   try{
     await authPersistenceReady;
     await auth.signInWithCustomToken(data.customToken);
-    if($("msg"))$("msg").textContent="Secure website sign-in accepted. Opening your business records…";
+    if(window.parent!==window)window.parent.postMessage({type:"SIA_BUSINESS_SSO_ACCEPTED"},window.location.origin);
   }catch(error){
     if($("msg"))$("msg").textContent="Single sign-in could not be completed: "+(error.message||"Please try again.");
   }
@@ -2237,10 +2246,12 @@ if(isAdmin()) collections.push("suppliers","purchases","expenses","cashbook","pr
       // A failed or cancelled attempt remains eligible for retry next time the app opens.
       maybeRunDailyAutoBackup();
     }
+    if(isEmbeddedBusinessManager())window.parent.postMessage({type:"SIA_BUSINESS_SSO_READY"},window.location.origin);
 }catch(e){
 const message="Business records could not be opened: "+(e?.message||"Please check the Smart Business Manager connection.");
 say(message);
 if(isEmbeddedBusinessManager()){
+  window.parent.postMessage({type:"SIA_BUSINESS_SSO_ERROR",message},window.location.origin);
   $("login").classList.add("hidden");
   $("app").classList.remove("hidden");
   $("screen").innerHTML='<div class="card"><h3>Business Manager connection issue</h3><p class="muted">'+esc(message)+'</p><p class="muted">Your website sign-in is still active. Please contact support if this message remains.</p></div>';
