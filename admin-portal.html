@@ -114,14 +114,14 @@ const websiteAuth=websiteApp.auth(),businessAuth=businessApp.auth(),db=businessA
 const $=id=>document.getElementById(id),path=c=>"businesses/"+BUSINESS_ID+"/"+c;
 let websiteUser=null,businessUser=null,member=null,role=null,current="dashboard",cache={},loaded=new Set(),busy=false;
 const sections=[
- ["dashboard","Dashboard","⌂"],["stock","Stock","▦"],["spareParts","Spare Parts","🔩"],["sales","Sales","🛒"],["repairs","Repairs","🔧"],["services","Printing","🖨"],["customers","Customers","♟"],["invoices","Invoices","▤"],["purchases","Purchases","📦"],["suppliers","Suppliers","🏭"],["expenses","Expenses","−"],["cashbook","Cashbook","▤"],["banking","Bank Records","🏦"],["staff","Staff","👥"],["reports","Reports","📊"]
+ ["dashboard","Dashboard","⌂"],["stock","Stock","▦"],["spareParts","Spare Parts","🔩"],["sales","Sales","🛒"],["repairs","Repairs","🔧"],["services","Printing","🖨"],["customers","Customers","♟"],["invoices","Invoices","▤"],["purchases","Purchases","📦"],["suppliers","Suppliers","🏭"],["expenses","Expenses","−"],["cashbook","Cashbook","▤"],["banking","Bank Records","🏦"],["staff","Staff","👥"],["attendance","Attendance","🕒"],["payroll","Payroll","💵"],["credentials","Credentials","🔐"],["assets","Business Assets","🏢"],["reports","Reports","📊"]
 ];
 const money=n=>"MK "+Number(n||0).toLocaleString("en-MW",{maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateText=v=>{try{return v?.toDate?v.toDate().toLocaleString():v?new Date(v).toLocaleString():""}catch(e){return ""}};
 function setStatus(message,error=false){const el=$("status");el.textContent=message||"";el.className="status"+(message?" show":"")+(error?" error":"")}
 function wait(p,ms,label){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(new Error(label)),ms))]).finally(()=>clearTimeout(timer))}
-function showConnection(message,error=false){$("connectionText").textContent=message;$("connectionCard").classList.remove("hidden");$("appArea").classList.add("hidden");$("bottomNav").classList.add("hidden");if(error){$("connectionCard").innerHTML='<h2>Administrator connection</h2><p class="muted">'+esc(message)+'</p><button class="btn" type="button" id="retryConnection">Try again</button>';$("retryConnection").onclick=()=>{startWebsiteConnection()}}}
+function showConnection(message,error=false){$("connectionCard").classList.remove("hidden");$("appArea").classList.add("hidden");$("bottomNav").classList.add("hidden");$("connectionCard").innerHTML='<h2>Administrator connection</h2><p class="muted">'+(error?"":'<span class="spinner"></span>')+esc(message)+'</p>'+(error?'<button class="btn" type="button" id="retryConnection">Try again</button>':"");if(error)$("retryConnection").onclick=()=>startWebsiteConnection()}
 async function startWebsiteConnection(){
  if(!websiteUser||busy)return;busy=true;showConnection("Verifying your administrator access…");
  try{
@@ -162,16 +162,17 @@ async function openDashboard(){
  renderNav();current="dashboard";await renderPage();
 }
 async function go(id){current=id;renderNav();await renderPage()}
-async function refreshCurrent(){loaded.delete(current==="spareParts"?"spareParts":current==="repairs"?"jobs":current==="staff"?"members":current);if(current==="dashboard"){["stock","spareParts","transactions","spareSales","jobs","services","expenses","private"].forEach(x=>loaded.delete(x))}await renderPage(true)}
+async function refreshCurrent(){const names={sales:["transactions","spareSales"],repairs:["jobs"],banking:["private"],staff:["members"],reports:["stock","spareParts","transactions","spareSales","jobs","services","expenses","purchases"]};(names[current]||[current]).forEach(x=>loaded.delete(x));if(current==="dashboard")["stock","spareParts","transactions","spareSales","jobs","services","expenses","private"].forEach(x=>loaded.delete(x));await renderPage(true)}
 async function renderPage(refresh=false){
  const host=$("pageContent");host.innerHTML='<div class="loading"><span class="spinner"></span>Loading '+esc(sections.find(x=>x[0]===current)?.[1]||"records")+'…</div>';
  const refreshBtn='<button class="btn secondary" type="button" id="refreshBtn">↻ Refresh</button>';
  try{
   if(current==="dashboard"){await dashboardPage(host,refreshBtn);return}
-  const map={stock:["stock","Accessories Stock"],spareParts:["spareParts","Spare Parts"],sales:["transactions","Sales History"],repairs:["jobs","Repair Jobs"],services:["services","Printing Services"],customers:["customers","Customers"],invoices:["invoices","Invoices"],purchases:["purchases","Purchases"],suppliers:["suppliers","Suppliers"],expenses:["expenses","Operating Expenses"],cashbook:["cashbook","Cashbook"],banking:["private","Bank Records"],staff:["members","Staff Members"],reports:["reports","Business Reports"]};
+  const map={stock:["stock","Accessories Stock"],spareParts:["spareParts","Spare Parts"],sales:["transactions","Sales History"],repairs:["jobs","Repair Jobs"],services:["services","Printing Services"],customers:["customers","Customers"],invoices:["invoices","Invoices"],purchases:["purchases","Purchases"],suppliers:["suppliers","Suppliers"],expenses:["expenses","Operating Expenses"],cashbook:["cashbook","Cashbook"],banking:["private","Bank Records"],staff:["members","Staff Members"],attendance:["private","Staff Attendance"],payroll:["payroll","Salaries & Payroll"],credentials:["private","Business Credentials"],assets:["private","Business Assets"],reports:["reports","Business Reports"]};
   const [collection,title]=map[current]||["stock","Records"];
   if(current==="reports"){await reportsPage(host,refreshBtn);return}
   if(current==="banking"){await bankingPage(host,refreshBtn);return}
+  if(["attendance","credentials","assets"].includes(current)){const types={attendance:"attendance",credentials:"credentials",assets:"asset"};const all=await getCollection("private");const rows=all.filter(x=>x.recordType===types[current]);host.innerHTML=panel(map[current][1],'<input class="search" id="recordSearch" placeholder="Search records…"><div id="recordTable"></div>',refreshBtn);renderTable(rows,[["Name",x=>x.name||x.title||x.employeeName||x.assetName],["Details",x=>x.description||x.notes||x.details],["Date",x=>dateText(x.createdAt)]],$("recordTable"));$("recordSearch").addEventListener("input",e=>renderTable(rows.filter(x=>JSON.stringify(x).toLowerCase().includes(e.target.value.toLowerCase())),[["Name",x=>x.name||x.title||x.employeeName||x.assetName],["Details",x=>x.description||x.notes||x.details],["Date",x=>dateText(x.createdAt)]],$("recordTable")));$("refreshBtn").onclick=refreshCurrent;return}
   const rows=await getCollection(collection);
   const visible=current==="sales"?[...rows,...(await getCollection("spareSales"))].sort((a,b)=>dateText(b.createdAt).localeCompare(dateText(a.createdAt))):current==="repairs"?rows:rows;
   host.innerHTML=panel(title,'<input class="search" id="recordSearch" placeholder="Search '+esc(title.toLowerCase())+'…"><div id="recordTable"></div>',refreshBtn);
@@ -193,7 +194,7 @@ function columnsFor(section){
  suppliers:[["Supplier",x=>x.name],["Phone",x=>x.phone],["Email",x=>x.email],["Address",x=>x.address]],
  expenses:[["Description",x=>x.description||x.name],["Category",x=>x.category],["Amount",x=>money(x.amount)],["Date",x=>dateText(x.createdAt)]],
  cashbook:[["Type",x=>x.type],["Description",x=>x.description],["Amount",x=>money(x.amount)],["Date",x=>dateText(x.createdAt)]],
- staff:[["Name",x=>x.name],["Email",x=>x.email],["Role",x=>x.role],["Status",x=>x.active===false?"Inactive":"Active"]]
+ staff:[["Name",x=>x.name],["Email",x=>x.email],["Role",x=>x.role],["Status",x=>x.active===false?"Inactive":"Active"]],payroll:[["Staff",x=>x.staffName||x.name],["Period",x=>x.period||x.month],["Amount",x=>money(x.amount||x.netPay)],["Date",x=>dateText(x.createdAt)]]
  };
  return defs[section]||[["Record",x=>x.name||x.id],["Date",x=>dateText(x.createdAt)]];
 }
