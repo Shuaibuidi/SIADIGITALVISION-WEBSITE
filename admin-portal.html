@@ -324,14 +324,15 @@ async function expensesPage(host,refreshBtn){
 
 $("signOutTop").addEventListener("click",async()=>{try{await businessAuth.signOut();await websiteAuth.signOut()}finally{location.replace("account.html")}});
 async function startWebsiteConnection(){
+ if(!websiteUser||busy)return;busy=true;
  try{
   const idToken=await wait(websiteUser.getIdToken(),15000,"Website login verification timed out.");
   const response=await wait(fetch(SSO_URL,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body:"{}"}),25000,"Secure administrator service timed out.");
   const result=await response.json();if(!response.ok||!result.success||!result.customToken)throw new Error(result.error||"Your administrator account could not be verified.");
   await wait(businessAuth.signInWithCustomToken(result.customToken),20000,"Business account sign-in timed out.");
   businessUser=businessAuth.currentUser;if(!businessUser)throw new Error("Business account sign-in did not complete.");
-  await verifyBusinessAccess();await openDashboard();
- }catch(e){showConnection(e.message||"Unable to connect to your business records.",true)}
+  await verifyBusinessAccess();await openDashboard();busy=false;
+ }catch(e){busy=false;showConnection(e.message||"Unable to connect to your business records.",true)}
 }
 websiteAuth.onAuthStateChanged(user=>{websiteUser=user;if(!user){location.replace("account.html");return}startWebsiteConnection()});
 </script>
