@@ -245,8 +245,7 @@ async function dashboardPage(host,refreshBtn){
  panel("Today’s Overview",'<div class="today-grid"><div class="today-item"><div><div class="metric-label">Today’s Sales</div><div class="metric-value">'+money(todaySales)+'</div></div></div><div class="today-item"><div><div class="metric-label">Today’s Sales Profits</div><div class="metric-value">'+money(todaySalesProfit)+'</div></div></div><div class="today-item"><div><div class="metric-label">Today’s Services</div><div class="metric-value">'+money(todayServiceTotal)+'</div></div></div><div class="today-item"><div><div class="metric-label">Today’s Service Profits</div><div class="metric-value">'+money(todayServiceProfit)+'</div></div></div></div>')+
  panel("Accessories Stock",'<div class="stock-grid"><div class="stock-value"><span class="metric-label">Total Stock Cost</span><b>'+money(stockCost)+'</b></div><div class="stock-value"><span class="metric-label">Total Selling Value</span><b>'+money(stockSell)+'</b></div></div>')+
  panel("Spare Parts Stock",'<div class="stock-grid"><div class="stock-value"><span class="metric-label">Total Stock Cost</span><b>'+money(spareCost)+'</b></div><div class="stock-value"><span class="metric-label">Total Selling Value</span><b>'+money(spareSell)+'</b></div></div>')+
- panel("Business shortcuts",'<div class="module-grid">'+sections.filter(x=>x[0]!=="dashboard").map(x=>'<button class="module-link" type="button" data-go="'+x[0]+'"><b>'+x[2]+' &nbsp; '+x[1]+'</b><span>Open '+x[1].toLowerCase()+'</span></button>').join("")+'</div>');
- host.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));$("refreshBtn").onclick=refreshCurrent;
+$("refreshBtn").onclick=refreshCurrent;
  if(failed.length)setStatus("Some sections could not be loaded: "+failed.map(x=>x[0]).join(", ")+". Open that section or refresh to retry.",true);
  else setStatus("");
  if(low.length)setStatus(low.length+" stock item(s) are at or below their low-stock alert level.",false);
