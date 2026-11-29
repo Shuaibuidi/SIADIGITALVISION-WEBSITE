@@ -193,7 +193,9 @@ service cloud.firestore {
 
     // Existing SIA BUSINESS application data and permissions.
     match /businesses/{bid} {
-      allow read: if allowedMember(bid);
+      // Let the approved website admin check their own business document during first-time setup,
+      // before the owner membership document exists. Other reads still require business access.
+      allow read: if allowedMember(bid) || (websiteAdmin() && bid == request.auth.uid);
       allow create: if websiteAdmin()
         && bid == request.auth.uid
         && request.resource.data.ownerUid == request.auth.uid;
