@@ -111,7 +111,7 @@ let BUSINESS_ID=null;
 const $=id=>document.getElementById(id),path=c=>"businesses/"+BUSINESS_ID+"/"+c;
 let websiteUser=null,businessUser=null,member=null,role=null,current="dashboard",cache={},loaded=new Set(),busy=false;
 const sections=[
- ["dashboard","Dashboard","⌂"],["stock","Stock","▦"],["spareParts","Spare Parts","🔩"],["sales","Sales","🛒"],["repairs","Repairs","🔧"],["services","Printing","🖨"],["customers","Customers","♟"],["invoices","Invoices","▤"],["purchases","Purchases","📦"],["suppliers","Suppliers","🏭"],["expenses","Expenses","−"],["cashbook","Cashbook","▤"],["banking","Bank Records","🏦"],["staff","Staff","👥"],["attendance","Attendance","🕒"],["payroll","Payroll","💵"],["credentials","Credentials","🔐"],["assets","Business Assets","🏢"],["reports","Reports","📊"]
+ ["dashboard","Dashboard","⌂"],["websiteProducts","Website Products","🛍️"],["stock","Stock","▦"],["spareParts","Spare Parts","🔩"],["sales","Sales","🛒"],["repairs","Repairs","🔧"],["services","Printing","🖨"],["customers","Customers","♟"],["invoices","Invoices","▤"],["purchases","Purchases","📦"],["suppliers","Suppliers","🏭"],["expenses","Expenses","−"],["cashbook","Cashbook","▤"],["banking","Bank Records","🏦"],["staff","Staff","👥"],["attendance","Attendance","🕒"],["payroll","Payroll","💵"],["credentials","Credentials","🔐"],["assets","Business Assets","🏢"],["reports","Reports","📊"]
 ];
 const money=n=>"MK "+Number(n||0).toLocaleString("en-MW",{maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -171,6 +171,7 @@ async function renderPage(refresh=false){
  const refreshBtn='<button class="btn secondary" type="button" id="refreshBtn">↻ Refresh</button>';
  try{
   if(current==="dashboard"){await dashboardPage(host,refreshBtn);return}
+  if(current==="websiteProducts"){location.href="website-products.html";return}
   if(current==="stock"||current==="spareParts"){await inventoryPage(host,current,refreshBtn);return}
   if(current==="sales"){await salesPage(host,refreshBtn);return}
   if(current==="repairs"){await repairsPage(host,refreshBtn);return}
