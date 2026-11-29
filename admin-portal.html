@@ -65,7 +65,7 @@ th{background:#fff3e9;color:#344054;font-weight:800}tr:last-child td{border-bott
 .module-link{border:1px solid var(--line);background:#fff;border-radius:12px;padding:16px;text-align:left;color:#172238;box-shadow:0 2px 8px #182b4308}
 .module-link b{display:block;margin-bottom:5px}.module-link span{font-size:12px;color:#667085}
 #bottomNav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e6e8ec;box-shadow:0 -4px 20px #182b4315;display:flex;gap:6px;padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));overflow-x:auto}
-#bottomNav button{flex:0 0 74px;min-height:54px;border:1px solid #e7e9ed;border-radius:10px;background:#fff;color:#344054;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#bottomNav button{flex:0 0 90px;min-height:64px;border:1px solid #e7e9ed;border-radius:10px;background:#fff;color:#344054;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 #bottomNav button .ico{font-size:18px}
 #bottomNav button.active{background:linear-gradient(110deg,#f36b00,#ff8a00);border-color:var(--orange);color:#fff}
 .hidden{display:none!important}
@@ -74,6 +74,9 @@ th{background:#fff3e9;color:#344054;font-weight:800}tr:last-child td{border-bott
 @media(max-width:720px){
  .customer-header-top{min-height:60px;padding:6px 12px}.customer-brand{gap:8px}.customer-brand img{width:45px;height:43px}.customer-brand b{font-size:17px}.customer-header-contact{font-size:10px;gap:8px}.customer-header-contact span:first-child{display:none}.customer-header-contact i{display:none}
  .customer-main-nav{min-height:43px;padding:0 7px;gap:2px}.customer-main-nav a{font-size:10px;padding:11px 9px}.customer-main-nav>button{padding:10px 12px;font-size:10px}
+ #bottomNav{gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+ #bottomNav button{flex:0 0 calc((100vw - 48px)/5);min-height:70px;font-size:9px;line-height:1.15;gap:5px;padding:5px 2px}
+ #bottomNav button .ico{font-size:22px}
  .hero-inner{min-height:108px;padding:15px 17px;gap:14px}.hero-icon{width:57px;height:57px;font-size:29px}.hero h1{font-size:24px}.hero p{font-size:12px}.hero-art{font-size:36px}
  main{width:calc(100% - 18px);margin:10px auto 95px}.grid{grid-template-columns:1fr;gap:10px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:12px 10px;min-height:72px;gap:8px}.metric-icon{width:34px;height:34px;font-size:17px}.metric-value{font-size:17px}.metric-label{font-size:10px}
  .card{padding:14px}.today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.today-item{padding:9px 5px}.stock-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -135,9 +138,10 @@ async function verifyBusinessAccess(){
  const memberRef=db.doc(path("members")+"/"+businessUser.uid);
  const memberSnap=await wait(memberRef.get(),15000,"Your business membership check timed out.");
  if(!memberSnap.exists)await wait(memberRef.set({name:businessUser.displayName||"Administrator",email:businessUser.email||"",role:"admin",active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()}),15000,"Creating your administrator membership timed out.");
- const verifiedMember=await memberRef.get();member=verifiedMember.data()||{};role=member.role||"worker";
+ const verifiedMember=await wait(memberRef.get(),15000,"Your administrator membership verification timed out. Please retry.");
+ member=verifiedMember.data()||{};role=member.role||"worker";
  if(member.active!==true||role!=="admin")throw new Error("This account does not have active Business Owner access.");
- const verifiedBusiness=await businessRef.get();
+ const verifiedBusiness=await wait(businessRef.get(),15000,"Your business owner verification timed out. Please retry.");
  if(!verifiedBusiness.exists||verifiedBusiness.data().ownerUid!==businessUser.uid)throw new Error("The signed-in account does not match the business owner record.");
 }
 async function getCollection(name){
@@ -376,7 +380,21 @@ async function startWebsiteConnection(){
  try{businessUser=websiteUser;await verifyBusinessAccess();await openDashboard();}
  catch(e){busy=false;showConnection(e.message||"The administrator dashboard could not be opened.",true)}
 }
-websiteAuth.onAuthStateChanged(user=>{websiteUser=user;if(!user){location.replace("account.html");return}startWebsiteConnection()});
+let authStateResolved=false;
+const authStateFallback=setTimeout(()=>{
+ if(authStateResolved)return;
+ const activeUser=websiteAuth.currentUser;
+ if(activeUser){authStateResolved=true;websiteUser=activeUser;startWebsiteConnection();}
+ else showConnection("Your sign-in session could not be verified. Please sign in again.",true);
+},10000);
+websiteAuth.onAuthStateChanged(user=>{
+ authStateResolved=true;clearTimeout(authStateFallback);websiteUser=user;
+ if(!user){location.replace("account.html");return}
+ startWebsiteConnection();
+},error=>{
+ authStateResolved=true;clearTimeout(authStateFallback);
+ showConnection("Secure sign-in check failed: "+(error?.message||"Please sign in again."),true);
+});
 </script>
 </body>
 </html>
