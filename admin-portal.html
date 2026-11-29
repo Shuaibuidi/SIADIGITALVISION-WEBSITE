@@ -104,13 +104,10 @@ th{background:#fff3e9;color:#344054;font-weight:800}tr:last-child td{border-bott
 <nav id="bottomNav" aria-label="Business sections" class="hidden"></nav>
 <script>
 "use strict";
-const WEBSITE_CONFIG={apiKey:"AIzaSyAFP-RfZWPKPcHU9NqtTzX1b8HvVVzkb3Y",authDomain:"mobile-tech-room.firebaseapp.com",projectId:"mobile-tech-room",storageBucket:"mobile-tech-room.firebasestorage.app",messagingSenderId:"620229324084",appId:"1:620229324084:web:7e2ae7a2550228a4dfc961",measurementId:"G-GPJM1C83TT"};
-const BUSINESS_CONFIG={apiKey:"AIzaSyAf8Sg2eDDQtKTXPT913E32IUUdLvIde-I",authDomain:"smart-business-manager-f319f.firebaseapp.com",projectId:"smart-business-manager-f319f",storageBucket:"smart-business-manager-f319f.firebasestorage.app",messagingSenderId:"716400037263",appId:"1:716400037263:web:42a1e961b1597d0d280ffa"};
-const BUSINESS_ID="7RqIYO3IDSVCYex1LsDo6rDw5V33";
-const SSO_URL="https://starter-function-9cke.sgp.appwrite.run/?action=sia-admin-sso";
+const WEBSITE_CONFIG={apiKey:"AIzaSyCIiUp3r5PtJvyb0TvMgiSkKUiU7WwALvA",authDomain:"sia-tech-print-media.firebaseapp.com",projectId:"sia-tech-print-media",storageBucket:"sia-tech-print-media.firebasestorage.app",messagingSenderId:"827018358692",appId:"1:827018358692:web:ee8dd6ce45566632cfdb31"};
 const websiteApp=firebase.apps.find(a=>a.name==="[DEFAULT]")||firebase.initializeApp(WEBSITE_CONFIG);
-const businessApp=firebase.apps.find(a=>a.name==="siaNativeBusinessData")||firebase.initializeApp(BUSINESS_CONFIG,"siaNativeBusinessData");
-const websiteAuth=websiteApp.auth(),businessAuth=businessApp.auth(),db=businessApp.firestore();
+const websiteAuth=websiteApp.auth(),businessAuth=websiteAuth,db=websiteApp.firestore();
+let BUSINESS_ID=null;
 const $=id=>document.getElementById(id),path=c=>"businesses/"+BUSINESS_ID+"/"+c;
 let websiteUser=null,businessUser=null,member=null,role=null,current="dashboard",cache={},loaded=new Set(),busy=false;
 const sections=[
@@ -124,23 +121,24 @@ function wait(p,ms,label){let timer;return Promise.race([p,new Promise((_,reject
 function showConnection(message,error=false){$("connectionCard").classList.remove("hidden");$("appArea").classList.add("hidden");$("bottomNav").classList.add("hidden");$("connectionCard").innerHTML='<h2>Administrator connection</h2><p class="muted">'+(error?"":'<span class="spinner"></span>')+esc(message)+'</p>'+(error?'<button class="btn" type="button" id="retryConnection">Try again</button>':"");if(error)$("retryConnection").onclick=()=>startWebsiteConnection()}
 async function startWebsiteConnection(){
  if(!websiteUser||busy)return;busy=true;showConnection("Verifying your administrator access…");
- try{
-  const idToken=await wait(websiteUser.getIdToken(),15000,"Your website session took too long to verify. Please try again.");
-  const response=await wait(fetch(SSO_URL,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body:"{}"}),25000,"The secure administrator service did not respond. Please try again.");
-  const result=await response.json();if(!response.ok||!result.success||!result.customToken)throw new Error(result.error||"Your account is not approved to open the administrator dashboard.");
-  showConnection("Opening your secure business records…");
-  await wait(businessAuth.signInWithCustomToken(result.customToken),20000,"Secure business sign-in timed out. Please try again.");
-  businessUser=businessAuth.currentUser;if(!businessUser)throw new Error("Secure business sign-in did not complete.");
-  await verifyBusinessAccess();await openDashboard();
- }catch(e){busy=false;showConnection(e.message||"The administrator dashboard could not be opened.",true)}
+ try{businessUser=websiteUser;await verifyBusinessAccess();await openDashboard();}
+ catch(e){busy=false;showConnection(e.message||"The administrator dashboard could not be opened.",true)}
 }
 async function verifyBusinessAccess(){
- const memberSnap=await wait(db.doc(path("members")+"/"+businessUser.uid).get(),15000,"Your business membership check timed out.");
- if(!memberSnap.exists)throw new Error("Your business administrator membership was not found. No business records were changed.");
- member=memberSnap.data();role=member.role||"worker";
- if(member.active===false||role!=="admin")throw new Error("This account does not have active Business Owner access.");
- const businessSnap=await wait(db.doc("businesses/"+BUSINESS_ID).get(),15000,"Your business profile check timed out.");
- if(!businessSnap.exists||businessSnap.data().ownerUid!==businessUser.uid)throw new Error("The signed-in account does not match the business owner record.");
+ const profileSnap=await wait(db.doc("users/"+websiteUser.uid).get(),15000,"Your administrator profile check timed out.");
+ const profile=profileSnap.exists?profileSnap.data():{};
+ if(profile.role!=="admin"||profile.status!=="approved")throw new Error("This account is not approved for S I A administrator access.");
+ businessUser=websiteUser;BUSINESS_ID=websiteUser.uid;
+ const businessRef=db.doc("businesses/"+BUSINESS_ID);
+ const businessSnap=await wait(businessRef.get(),15000,"Your business profile check timed out.");
+ if(!businessSnap.exists)await wait(businessRef.set({ownerUid:businessUser.uid,name:"S I A Tech Print Media",createdBy:businessUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()}),15000,"Creating your business profile timed out.");
+ const memberRef=db.doc(path("members")+"/"+businessUser.uid);
+ const memberSnap=await wait(memberRef.get(),15000,"Your business membership check timed out.");
+ if(!memberSnap.exists)await wait(memberRef.set({name:businessUser.displayName||"Administrator",email:businessUser.email||"",role:"admin",active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()}),15000,"Creating your administrator membership timed out.");
+ const verifiedMember=await memberRef.get();member=verifiedMember.data()||{};role=member.role||"worker";
+ if(member.active!==true||role!=="admin")throw new Error("This account does not have active Business Owner access.");
+ const verifiedBusiness=await businessRef.get();
+ if(!verifiedBusiness.exists||verifiedBusiness.data().ownerUid!==businessUser.uid)throw new Error("The signed-in account does not match the business owner record.");
 }
 async function getCollection(name){
  if(loaded.has(name))return cache[name]||[];
@@ -371,17 +369,11 @@ async function expensesPage(host,refreshBtn){
  renderTable(rows,[["Category",x=>x.category],["Description",x=>x.description],["Amount",x=>money(x.amount)],["Reference",x=>x.reference],["Date",x=>dateText(x.createdAt)]],$("recordTable"));
 }
 
-$("signOutTop").addEventListener("click",async()=>{try{await businessAuth.signOut();await websiteAuth.signOut()}finally{location.replace("account.html")}});
+$("signOutTop").addEventListener("click",async()=>{try{await websiteAuth.signOut()}finally{location.replace("account.html")}});
 async function startWebsiteConnection(){
- if(!websiteUser||busy)return;busy=true;
- try{
-  const idToken=await wait(websiteUser.getIdToken(),15000,"Website login verification timed out.");
-  const response=await wait(fetch(SSO_URL,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body:"{}"}),25000,"Secure administrator service timed out.");
-  const result=await response.json();if(!response.ok||!result.success||!result.customToken)throw new Error(result.error||"Your administrator account could not be verified.");
-  await wait(businessAuth.signInWithCustomToken(result.customToken),20000,"Business account sign-in timed out.");
-  businessUser=businessAuth.currentUser;if(!businessUser)throw new Error("Business account sign-in did not complete.");
-  await verifyBusinessAccess();await openDashboard();busy=false;
- }catch(e){busy=false;showConnection(e.message||"Unable to connect to your business records.",true)}
+ if(!websiteUser||busy)return;busy=true;showConnection("Verifying your administrator access…");
+ try{businessUser=websiteUser;await verifyBusinessAccess();await openDashboard();}
+ catch(e){busy=false;showConnection(e.message||"The administrator dashboard could not be opened.",true)}
 }
 websiteAuth.onAuthStateChanged(user=>{websiteUser=user;if(!user){location.replace("account.html");return}startWebsiteConnection()});
 </script>

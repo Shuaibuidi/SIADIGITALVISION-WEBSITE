@@ -465,7 +465,7 @@ body:has(#authArea:not(.hidden)) #registerPanel .normal-login-form{padding-botto
 import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, getDocs, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyAFP-RfZWPKPcHU9NqtTzX1b8HvVVzkb3Y",authDomain:"mobile-tech-room.firebaseapp.com",projectId:"mobile-tech-room",storageBucket:"mobile-tech-room.firebasestorage.app",messagingSenderId:"620229324084",appId:"1:620229324084:web:7e2ae7a2550228a4dfc961",measurementId:"G-GPJM1C83TT"};
+const firebaseConfig={apiKey:"AIzaSyCIiUp3r5PtJvyb0TvMgiSkKUiU7WwALvA",authDomain:"sia-tech-print-media.firebaseapp.com",projectId:"sia-tech-print-media",storageBucket:"sia-tech-print-media.firebasestorage.app",messagingSenderId:"827018358692",appId:"1:827018358692:web:ee8dd6ce45566632cfdb31"};
 const app=getApps().length?getApp():initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
 // Keep the customer signed in on this phone. If local browser storage is unavailable, use session storage.
 const authReady=setPersistence(auth,browserLocalPersistence).catch(()=>setPersistence(auth,browserSessionPersistence));
